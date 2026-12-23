@@ -1,0 +1,27 @@
+---
+// Voorlopige tekst. Voor livegang nakijken en aanvullen: juridische gegevens, bewaartermijn, verzending van het formulier en cookies.
+import Basis from '../layouts/Basis.astro';
+import { site } from '../data/site.js';
+---
+<Basis slot={false} titel="Privacybeleid | Schattingsexpert" omschrijving="Welke gegevens Schattingsexpert vraagt, waarvoor ze dienen en welke rechten u hebt.">
+  <article class="container pagina">
+    <h1>Privacybeleid</h1>
+    <p class="lead">Voorlopige tekst, nog na te kijken voor de site online gaat.</p>
+    <h2>Welke gegevens we vragen</h2>
+    <p>In het aanvraagformulier vult u uw naam, e-mailadres en het adres van het vastgoed in, en waarvoor u de schatting nodig hebt. Uw telefoonnummer en een toelichting zijn niet verplicht.</p>
+    <h2>Waarvoor ze dienen</h2>
+    <p>We gebruiken uw gegevens om uw aanvraag te beantwoorden, het plaatsbezoek af te spreken en het verslag op te maken. We gebruiken ze niet voor reclame en verkopen ze niet.</p>
+    <h2>Hoelang we ze bewaren</h2>
+    <p>De bewaartermijn wordt hier nog ingevuld.</p>
+    <h2>Uw rechten</h2>
+    <p>U mag uw gegevens inkijken, laten verbeteren of laten wissen. Mail daarvoor naar <a class="link" href={`mailto:${site.mail}`}>{site.mail}</a>. Bent u het niet eens met hoe we met uw gegevens omgaan, dan kunt u een klacht indienen bij de <a class="link" href="https://www.gegevensbeschermingsautoriteit.be">Gegevensbeschermingsautoriteit</a>.</p>
+    <h2 id="cookies">Cookies</h2>
+    <p>Deze site plaatst op dit moment geen cookies. Komen er later cookies bij, bijvoorbeeld om bezoeken te meten, dan vragen we eerst uw toestemming.</p>
+  </article>
+</Basis>
+<style>
+  .pagina { padding-block: var(--space-3xl) var(--space-4xl); }
+  h2 { font-size: var(--text-title); line-height: 1.2; margin: var(--space-xl) 0 var(--space-xs); }
+  .lead { margin-top: var(--space-lg); }
+  .pagina .link { display: inline; padding-block: 0 3px; background-position: 0 100%; }
+</style>

@@ -12,4 +12,4 @@ npm run build    # naar dist/
 - Kleuren, lettertypes en knoppen: `src/styles/global.css`
 - Foto's (Unsplash, voorlopig): `src/assets/foto/`
 
-Voor livegang: `noindex` weghalen in `src/layouts/Basis.astro` en het formulier aan een echte verzending koppelen.
+Voor livegang: `noindex` weghalen in `src/layouts/Basis.astro` het formulier aan een echte verzending koppelen, het btw-nummer invullen in `src/data/site.js` en de voorlopige tekst in `src/pages/privacy.astro` laten nakijken.

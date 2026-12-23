@@ -2,6 +2,7 @@
 export const site = {
   naam: 'Schattingsexpert',
   mail: 'info@schattingsexpert.be',
+  btw: 'BE 0XXX.XXX.XXX', // in te vullen voor livegang
 };
 
 // Dakvormen uit de logo-animatie. Elke vorm heeft 6 dakpunten, zodat ze in elkaar kunnen overgaan.
