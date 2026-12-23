@@ -1,7 +1,7 @@
 <section class="slot" data-in>
   <div class="container">
     <h2>Welk pand mag Alain schatten?</h2>
-    <div>
+    <div class="tekst">
       <p class="lead">U vult één formulier in. Alain bevestigt de prijs voor hij begint.</p>
       <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
     </div>
@@ -14,5 +14,9 @@
   .lead { margin-bottom: var(--space-lg); }
   :global(.beweegt) .slot { clip-path: polygon(0 var(--dak), 83% var(--dak), 100% var(--dak), 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
   :global(.beweegt) .slot.in { clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
+  /* Het dak gaat open, daarna volgen titel en knop. */
+  :global(.beweegt) :is(h2, .tekst) { opacity: 0; transform: translateY(40px); transition: opacity 600ms var(--ease-out) 250ms, transform 800ms var(--ease-out) 250ms; }
+  :global(.beweegt) .tekst { transition-delay: 380ms; }
+  :global(.beweegt) .in :is(h2, .tekst) { opacity: 1; transform: none; }
   @media (max-width: 860px) { .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .slot { padding-bottom: var(--space-2xl); } }
 </style>

@@ -84,6 +84,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Beweging: titels schuiven achter een rand vandaan, foto's glijden trager mee dan de pagina. */
 .beweegt h2[data-in] { clip-path: inset(-0.1em 0 100% 0); transform: translateY(0.7em); transition: clip-path 800ms var(--ease-out), transform 800ms var(--ease-out); }
 .beweegt h2[data-in].in { clip-path: inset(-0.1em 0 -0.3em 0); transform: none; }
+.beweegt [data-in='op'] { opacity: 0; transform: translateY(32px); transition: opacity 600ms var(--ease-out) var(--w, 0ms), transform 700ms var(--ease-out) var(--w, 0ms); }
+.beweegt [data-in='op'].in { opacity: 1; transform: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .glijdt img { animation: glijd linear both; animation-timeline: view(); }

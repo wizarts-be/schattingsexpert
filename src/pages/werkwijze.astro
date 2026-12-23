@@ -1,11 +1,13 @@
 ---
 // Voorlopige pagina, opgebouwd uit de blokken van de homepage.
 import Basis from '../layouts/Basis.astro';
+import Banner from '../components/Banner.astro';
+import foto from '../assets/foto/pand-echtscheiding.jpg';
 import Stappen from '../components/Stappen.astro';
 ---
 <Basis titel="Werkwijze | Schattingsexpert" omschrijving="Hoe een vastgoedschatting verloopt, van uw aanvraag tot het verslag.">
+  <Banner titel="Van aanvraag tot verslag" foto={foto} plek="50% 40%"><p>U vraagt aan, Alain komt langs en u krijgt een verslag met de waarde.</p></Banner>
   <section class="container pagina">
-    <h1>Van aanvraag tot verslag</h1>
     <Stappen kop="h2" />
   </section>
 </Basis>

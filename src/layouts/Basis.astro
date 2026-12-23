@@ -38,12 +38,17 @@ const data = [{
   <main id="inhoud"><slot />{slot && <Slot />}</main>
   <Voet />
   <script is:inline>
-    // Blokken met data-in krijgen de klasse "in" zodra ze in beeld komen. Zonder script of bij minder beweging staat alles er gewoon.
+    // Blokken met data-in krijgen de klasse "in" zodra ze in beeld komen en hun foto's geladen zijn (hoogstens 3 s wachten). Zonder script of bij minder beweging staat alles er gewoon.
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('beweegt');
       const kijk = new IntersectionObserver((lijst) => lijst.forEach((e) => {
-        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); kijk.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -18% 0px' });
+        if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
+        const el = e.target;
+        kijk.unobserve(el);
+        const start = () => { el.classList.add('in'); el.dispatchEvent(new Event('binnen')); };
+        const laden = [...el.querySelectorAll('img')].filter((i) => !i.complete && !i.closest('.foto:not(.aan):not(.glijdt)')).map((i) => i.decode().catch(() => {}));
+        laden.length ? Promise.race([Promise.all(laden), new Promise((ok) => setTimeout(ok, 3000))]).then(start) : start();
+      }), { rootMargin: '0px 0px -14% 0px' });
       document.querySelectorAll('[data-in]').forEach((el) => kijk.observe(el));
     }
   </script>

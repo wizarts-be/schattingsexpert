@@ -49,7 +49,7 @@ import gent from '../assets/foto/gent-reep.jpg';
     <Verslag />
     <div>
       <h2 data-in>Een verslag dat bindend is bij een nalatenschap</h2>
-      <p class="lead">De Vlaamse Belastingdienst volgt de waarde, als het verslag bij uw aangifte zit en aan de wettelijke eisen voldoet.</p>
+      <p class="lead" data-in="op">De Vlaamse Belastingdienst volgt de waarde, als het verslag bij uw aangifte zit en aan de wettelijke eisen voldoet.</p>
       <dl>
         <div data-in><dt>Meer dan 20 jaar in vastgoed</dt><dd>In Gent en de gemeenten errond.</dd></div>
         <div data-in><dt>De prijzen staan online</dt><dd>U weet wat het kost voor u iets aanvraagt.</dd></div>
@@ -61,11 +61,11 @@ import gent from '../assets/foto/gent-reep.jpg';
   <section class="alain" id="alain">
     <div class="container">
       {/* Stockfoto als plaatshouder: vervangen door Alain voor livegang. */}
-      <div class="portret" data-in><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" quality={75} /></div>
+      <div class="portret" data-in><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" loading="eager" fetchpriority="low" quality={75} /></div>
       <div class="verhaal">
         <h2 data-in>Alain Vandewalle</h2>
-        <p class="lead">Beëdigd schatter-expert VLABEL. Hij bezoekt uw pand, zoekt vergelijkingspunten en legt in zijn verslag uit hoe hij tot de waarde komt.</p>
-        <a class="link" href="/over-ons/">Meer over ons</a>
+        <p class="lead" data-in="op">Beëdigd schatter-expert VLABEL. Hij bezoekt uw pand, zoekt vergelijkingspunten en legt in zijn verslag uit hoe hij tot de waarde komt.</p>
+        <a class="link" data-in="op" href="/over-ons/">Meer over ons</a>
       </div>
     </div>
   </section>
@@ -78,7 +78,7 @@ import gent from '../assets/foto/gent-reep.jpg';
   <section class="faq container" id="vragen">
     <div class="links">
       <h2 data-in>Vragen over schattingen</h2>
-      <div class="fotokader" data-in><div class="foto glijdt"><Picture src={kamer} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Zonlicht op de houten vloer van een lege kamer" quality={70} /></div></div>
+      <div class="fotokader" data-in><div class="foto glijdt"><Picture src={kamer} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Zonlicht op de houten vloer van een lege kamer" loading="eager" fetchpriority="low" quality={70} /></div></div>
     </div>
     <Vragen vragen={vragen} />
   </section>

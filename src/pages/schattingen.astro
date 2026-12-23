@@ -1,6 +1,8 @@
 ---
 import Basis from '../layouts/Basis.astro';
-import Prijsstraat from '../components/Prijsstraat.astro';
+import Banner from '../components/Banner.astro';
+import Prijsgroepen from '../components/Prijsgroepen.astro';
+import gent from '../assets/foto/gent-reep.jpg';
 import Verslagkeuze from '../components/Verslagkeuze.astro';
 import Bindend from '../components/Bindend.astro';
 import { Picture } from 'astro:assets';
@@ -14,10 +16,11 @@ const vragen = [
 const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Vastgoedschattingen', itemListElement: schattingen.filter((s) => s.prijs).map((s) => ({ '@type': 'Offer', price: s.prijs, priceCurrency: 'EUR', itemOffered: { '@type': 'Service', name: s.naam, description: s.tekst } })) };
 ---
 <Basis titel="Schattingen en prijzen in Gent | Schattingsexpert" omschrijving="Alle vastgoedschattingen met hun prijs, incl. btw: nalatenschap, echtscheiding, schenking, appartement, bouwgrond en bedrijfsvastgoed in en rond Gent." schema={schema}>
-  <section class="opening container">
-    <h1>Schattingen en prijzen</h1>
-    <Prijsstraat />
-  </section>
+  <Banner titel="Schattingen en prijzen" foto={gent} alt="Herenhuizen langs het water in Gent" plek="30% 60%">
+    <p>Kies waarvoor u een schatting nodig hebt. Alle prijzen zijn richtprijzen, incl. 21% btw.</p>
+  </Banner>
+
+  <Prijsgroepen />
 
   <section class="verschil">
     <div class="container">
@@ -30,7 +33,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
   <section class="bindend container">
     <div class="tekst">
       <h2 data-in>Wanneer is een schatting bindend?</h2>
-      <p class="lead">Alleen bij een nalatenschap, en als deze drie dingen samen kloppen. Dan volgt de Vlaamse Belastingdienst de waarde.</p>
+      <p class="lead" data-in="op">Alleen bij een nalatenschap, en als deze drie dingen samen kloppen. Dan volgt de Vlaamse Belastingdienst de waarde.</p>
       <a class="knop" href="/aanvraag/?soort=nalatenschap">Nalatenschap laten schatten</a>
       <a class="link" href="https://www.vlaanderen.be/informatie-voor-erkende-schatters-experten">Lees de voorwaarden op vlaanderen.be</a>
     </div>
@@ -38,16 +41,14 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
   </section>
 
   <section class="anders">
-    <div class="fotokader" data-in><div class="foto glijdt"><Picture src={huisje} formats={['avif', 'webp']} widths={[600, 1000, 1500, 2000]} sizes="(max-width: 860px) 100vw, 56vw" alt="Bakstenen huis met groene deur en pannendak" quality={70} /></div></div>
+    <div class="fotokader" data-in><div class="foto glijdt"><Picture src={huisje} formats={['avif', 'webp']} widths={[600, 1000, 1500, 2000]} sizes="(max-width: 860px) 100vw, 56vw" alt="Bakstenen huis met groene deur en pannendak" loading="eager" fetchpriority="low" quality={70} /></div></div>
     <div class="uitleg">
       <h2 data-in>Als uw situatie afwijkt</h2>
-      {vragen.map(([v, a]) => <div><h3>{v}</h3><p>{a}</p></div>)}
+      {vragen.map(([v, a]) => <div data-in="op"><h3>{v}</h3><p>{a}</p></div>)}
     </div>
   </section>
 </Basis>
 <style>
-  .opening { padding-block: var(--space-lg) var(--space-4xl); }
-  h1 { margin-bottom: var(--space-lg); }
   .noot { max-width: none; margin-top: var(--space-xl); }
   .noot .link { display: inline; padding-block: 0 3px; background-position: 0 100%; }
 
@@ -68,8 +69,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
   :global(.beweegt) .in .foto { clip-path: polygon(0 30%, 78% 0, 100% 24%, 100% 100%, 0 100%); }
 
   @media (max-width: 860px) {
-    .opening { padding-block: var(--space-lg) var(--space-3xl); }
-    h1 { margin-bottom: var(--space-lg); }
     .noot { margin-top: var(--space-md); }
     .verschil { padding-block: var(--space-2xl); }
     .bindend, .anders { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }

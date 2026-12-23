@@ -2,8 +2,8 @@
 const { vragen } = Astro.props;
 ---
 <div class="vragen">
-  {vragen.map(([v, a]) => (
-    <details>
+  {vragen.map(([v, a], i) => (
+    <details data-in="op" style={`--w:${Math.min(i, 5) * 60}ms`}>
       <summary>{v}<svg viewBox="0 0 24 14" width="24" height="14" aria-hidden="true"><path d="M2 12 12 2.500 22 12" /></svg></summary>
       <p>{a}</p>
     </details>

@@ -1,13 +1,15 @@
 ---
 // Voorlopige pagina, nog te ontwerpen.
 import Basis from '../layouts/Basis.astro';
+import Banner from '../components/Banner.astro';
+import foto from '../assets/foto/pand-nalatenschap.jpg';
 import { site } from '../data/site.js';
 ---
 <Basis titel="Over ons | Schattingsexpert" omschrijving="Wie uw vastgoed schat: Alain Vandewalle, beëdigd schatter-expert VLABEL.">
+  <Banner titel="Over ons" foto={foto} plek="70% 45%" />
   <section class="container over">
-    <h1>Over ons</h1>
-    <p class="lead">Alain Vandewalle is beëdigd schatter-expert VLABEL en werkt al meer dan 20 jaar in vastgoed. Binnenkort leest u hier meer over hem.</p>
-    <p>Alain is ook bestuurder van het vastgoedkantoor <a class="link" href={site.bedrijf.url}>Makelaarshuys</a> in Gent. Schattingsexpert is een activiteit van hetzelfde bedrijf.</p>
+    <p class="lead" data-in="op">Alain Vandewalle is beëdigd schatter-expert VLABEL en werkt al meer dan 20 jaar in vastgoed. Binnenkort leest u hier meer over hem.</p>
+    <p data-in="op">Alain is ook bestuurder van het vastgoedkantoor <a class="link" href={site.bedrijf.url}>Makelaarshuys</a> in Gent. Schattingsexpert is een activiteit van hetzelfde bedrijf.</p>
   </section>
 </Basis>
 <style>.over { display: grid; gap: var(--space-lg); align-content: start; padding-block: var(--space-3xl) var(--space-2xl); }</style>

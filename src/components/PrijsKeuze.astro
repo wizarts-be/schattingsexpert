@@ -22,7 +22,7 @@ const een = keuzes[0];
 <div class="prijskeuze" data-daken={JSON.stringify(daken)}>
   <div class="tekst">
     <h2 data-in>Wat kost een schatting?</h2>
-    <fieldset>
+    <fieldset data-in="op">
       <legend>Waarvoor hebt u een schatting nodig?</legend>
       <div class="opties">
         {keuzes.map((k, i) => (
@@ -33,16 +33,16 @@ const een = keuzes[0];
         ))}
       </div>
     </fieldset>
-    <div class="uitkomst">
+    <div class="uitkomst" data-in="op">
       <p aria-live="polite"><span class="bedrag">{euro(een.prijs)}</span><span class="noot">Richtprijs, incl. 21% btw</span></p>
       <a class="knop" href={`/aanvraag/?soort=${een.id}`}>Deze schatting aanvragen</a>
     </div>
-    <p class="alle">Staat uw situatie er niet bij? <a class="link" href="/schattingen/">Bekijk alle {schattingen.length} schattingen</a></p>
+    <p class="alle" data-in="op">Staat uw situatie er niet bij? <a class="link" href="/schattingen/">Bekijk alle {schattingen.length} schattingen</a></p>
   </div>
-  <div class="beeldkader"><div class="beeld glijdt">
+  <div class="beeldkader" data-in><div class="beeld glijdt">
     {keuzes.map((k, i) => (
       <div class:list={['foto', { aan: i === 0 }]} data-id={k.id}>
-        <Picture src={k.foto} formats={['avif', 'webp']} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 680px" alt="" quality={70} />
+        <Picture src={k.foto} formats={['avif', 'webp']} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 680px" alt="" loading="eager" fetchpriority="low" quality={70} />
       </div>
     ))}
   </div></div>
@@ -89,11 +89,8 @@ const een = keuzes[0];
   const naar = maakDak(teken, beweegt ? plat : begin);
   let staat = !beweegt;
   teken(beweegt ? plat : begin);
-  if (beweegt) new IntersectionObserver((l, o) => {
-    if (!l[0].isIntersecting) return;
-    o.disconnect(); staat = true;
-    naar(daken[el.querySelector(`input[value="${getoond}"]`).dataset.dak], 1000);
-  }, { rootMargin: '0px 0px -25% 0px' }).observe(el.querySelector('.beeldkader'));
+  const kader = el.querySelector('.beeldkader');
+  const ga = () => { staat = true; naar(daken[el.querySelector(`input[value="${getoond}"]`).dataset.dak], 1000); };
   // Toont prijs, foto en dak van een optie. Enkel een echte keuze past ook de knop aan.
   let getoond = gekozen().value;
   const toon = (o) => {
@@ -116,4 +113,5 @@ const een = keuzes[0];
   });
   opties.addEventListener('pointerleave', () => toon(gekozen()));
   addEventListener('pageshow', kies);
+  if (beweegt) kader.classList.contains('in') ? ga() : kader.addEventListener('binnen', ga, { once: true });
 </script>
