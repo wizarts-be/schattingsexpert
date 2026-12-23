@@ -7,7 +7,6 @@
   <svg class="blad" viewBox="0 0 400 540" aria-hidden="true">
     <text class="titel" x="36" y="62">Schattingsverslag</text>
     <path class="lijn" pathLength="1" d="M70 212V136L276 82l54 46v84M36 212h328" />
-    <path class="lijn twee" pathLength="1" d="M104 212v-48h34v48M182 190v-34h38v34zM258 190v-34h38v34z" />
     <text x="36" y="258">Vergelijkingspunten</text>
     <g class="punten">
       <path d="M36 316v-24l38-12 12 12v24z" /><path d="M150 316v-24l19-12 19 12v24z" /><path d="M264 316v-34h28v10h24v24z" />
@@ -37,7 +36,6 @@
   :global(.beweegt) .blad { transform: translate(-50%, 120%) rotate(-9deg); transition: transform 1000ms var(--ease-out) 300ms; }
   :global(.beweegt) .achter { transform: translate(-46%, 120%) rotate(14deg); transition-delay: 200ms; }
   :global(.beweegt) .lijn { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1300ms ease-in-out 950ms; }
-  :global(.beweegt) .twee { transition-delay: 1700ms; }
   :global(.beweegt) .in .vlak { transform: none; }
   :global(.beweegt) .in .blad { transform: translateX(-50%) rotate(-2deg); }
   :global(.beweegt) .in .achter { transform: translateX(-46%) rotate(4deg); }

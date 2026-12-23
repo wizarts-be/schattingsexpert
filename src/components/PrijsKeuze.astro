@@ -57,7 +57,7 @@ const een = keuzes[0];
   input:focus-visible { outline: none; }
   label:has(:checked) { background: var(--zonlicht); border-color: var(--mahonie); font-weight: 500; }
   label:has(:focus-visible) { outline: 3px solid var(--mahonie); outline-offset: 2px; }
-  @media (hover: hover) { label:hover { border-color: var(--mahonie); } }
+  @media (hover: hover) { label:not(:has(:checked)):hover { border-color: var(--mahonie); background: var(--kalk-diep); } }
   .uitkomst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); }
   .bedrag { display: block; font: 300 clamp(4rem, 6.4vw, 5.75rem)/0.95 var(--font-titel); letter-spacing: -0.035em; white-space: nowrap; }
   .noot { display: block; margin-top: var(--space-xs); color: var(--gedempt); }
@@ -92,15 +92,28 @@ const een = keuzes[0];
   if (beweegt) new IntersectionObserver((l, o) => {
     if (!l[0].isIntersecting) return;
     o.disconnect(); staat = true;
-    naar(daken[gekozen().dataset.dak], 1000);
+    naar(daken[el.querySelector(`input[value="${getoond}"]`).dataset.dak], 1000);
   }, { rootMargin: '0px 0px -25% 0px' }).observe(el.querySelector('.beeldkader'));
-  const kies = () => {
-    const o = gekozen();
+  // Toont prijs, foto en dak van een optie. Enkel een echte keuze past ook de knop aan.
+  let getoond = gekozen().value;
+  const toon = (o) => {
+    if (o.value === getoond) return;
+    getoond = o.value;
     el.querySelector('.bedrag').textContent = o.dataset.prijs;
-    el.querySelector('.knop').href = `/aanvraag/?soort=${o.value}`;
     el.querySelectorAll('.foto').forEach((f) => f.classList.toggle('aan', f.dataset.id === o.value));
     if (staat) naar(daken[o.dataset.dak]);
   };
+  const kies = () => {
+    toon(gekozen());
+    el.querySelector('.knop').href = `/aanvraag/?soort=${gekozen().value}`;
+  };
   el.addEventListener('change', kies);
+  // Met de muis: zweven toont een voorproefje, weggaan brengt de gekozen optie terug.
+  const opties = el.querySelector('.opties');
+  opties.addEventListener('pointerover', (e) => {
+    const l = e.pointerType === 'mouse' && e.target.closest('label');
+    if (l) toon(l.querySelector('input'));
+  });
+  opties.addEventListener('pointerleave', () => toon(gekozen()));
   addEventListener('pageshow', kies);
 </script>
