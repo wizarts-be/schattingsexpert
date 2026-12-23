@@ -1,0 +1,121 @@
+---
+import { schattingen, euro, site } from '../data/site.js';
+---
+<section id="aanvraag" class="aanvraag">
+  <div class="container">
+    <div class="intro">
+      <h2>Vraag uw schatting aan</h2>
+      <p class="lead">Alain bekijkt uw aanvraag en bevestigt de prijs voor hij begint.</p>
+      <p class="prijs" aria-live="polite"><span id="prijs-bedrag">{euro(schattingen[0].prijs)}</span><span id="prijs-uitleg">Richtprijs, incl. 21% btw</span></p>
+      <p>Liever mailen? <a class="link" href={`mailto:${site.mail}`}>{site.mail}</a></p>
+    </div>
+    <form id="formulier" novalidate data-mail={site.mail}>
+      <div class="veld breed">
+        <label for="soort">Waarvoor hebt u de schatting nodig?</label>
+        <select id="soort" name="Soort schatting">
+          {schattingen.map((s) => <option value={s.id} data-prijs={euro(s.prijs)} data-type={s.type}>{s.naam}</option>)}
+        </select>
+      </div>
+      <div class="veld">
+        <label for="type">Type vastgoed</label>
+        <select id="type" name="Type vastgoed"><option>Woning</option><option>Appartement</option><option>Bouwgrond</option><option>Handelspand</option><option>Ander vastgoed</option></select>
+      </div>
+      <div class="veld">
+        <label for="rol">Ik ben</label>
+        <select id="rol" name="Ik ben"><option>Particulier</option><option>Notaris</option><option>Professionele klant</option></select>
+      </div>
+      <div class="veld breed">
+        <label for="adres">Adres van het vastgoed</label>
+        <input id="adres" name="Adres" type="text" required data-fout="Vul het adres van het vastgoed in.">
+      </div>
+      <div class="veld">
+        <label for="naam">Uw naam</label>
+        <input id="naam" name="Naam" type="text" autocomplete="name" required data-fout="Vul uw naam in.">
+      </div>
+      <div class="veld">
+        <label for="mail">E-mailadres</label>
+        <input id="mail" name="E-mail" type="email" autocomplete="email" required data-fout="Vul een geldig e-mailadres in, zoals naam@voorbeeld.be.">
+      </div>
+      <div class="veld breed">
+        <label for="extra">Wat moet Alain nog weten? (niet verplicht)</label>
+        <textarea id="extra" name="Toelichting" rows="3" aria-describedby="extra-hulp"></textarea>
+        <small id="extra-hulp">Bij een nalatenschap helpt de datum van overlijden: zo weet Alain wanneer de aangifte binnen moet zijn.</small>
+      </div>
+      <div class="veld breed akkoord">
+        <input id="akkoord" type="checkbox" required data-fout="Vink dit aan, anders mag Alain uw aanvraag niet behandelen.">
+        <label for="akkoord">Mijn gegevens mogen gebruikt worden om deze aanvraag te behandelen.</label>
+      </div>
+      <div class="breed">
+        <button class="knop" type="submit">Aanvraag versturen</button>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+<style>
+  .aanvraag { background: var(--kalk-diep); padding-block: var(--space-4xl); }
+  .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+  .intro { position: sticky; top: calc(var(--kop) + var(--space-xl)); display: grid; gap: var(--space-lg); }
+  .prijs { display: flex; flex-direction: column; margin-block: var(--space-lg); }
+  #prijs-bedrag { font: 300 clamp(3.5rem, 7vw, 6.5rem)/1 var(--font-titel); letter-spacing: -0.035em; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+  .breed { grid-column: 1 / -1; }
+  label { display: block; margin-bottom: var(--space-xs); font-weight: 500; }
+  input:not([type='checkbox']), select, textarea { display: block; width: 100%; min-height: 54px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--gedempt); border-radius: 4px; background: var(--kalk); }
+  select { appearance: none; padding-right: 48px; background: var(--kalk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M2 2l10 9.500L22 2' fill='none' stroke='%23330505' stroke-width='2.200'/%3E%3C/svg%3E") right 16px center / 18px no-repeat; }
+  textarea { resize: vertical; }
+  small { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--gedempt); }
+  .akkoord { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: var(--space-sm); align-items: start; }
+  .akkoord input { width: 26px; height: 26px; margin: 0; accent-color: var(--mahonie); }
+  .akkoord label { margin: 0; font-weight: 400; }
+  .status { margin-top: var(--space-md); }
+  :global(.fout) { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--fout); }
+  .akkoord :global(.fout) { grid-column: 2; }
+  [aria-invalid='true'] { border-color: var(--fout) !important; outline-color: var(--fout); }
+  @media (max-width: 860px) {
+    .aanvraag { padding-block: var(--space-3xl); }
+    .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    .intro { position: static; gap: var(--space-md); }
+    .prijs { margin-block: var(--space-sm); }
+  }
+  @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } .knop { width: 100%; } }
+</style>
+<script>
+  const form = document.getElementById('formulier');
+  const soort = document.getElementById('soort');
+  const toonPrijs = () => {
+    const type = soort.selectedOptions[0].dataset.type;
+    if (type) document.getElementById('type').value = type;
+    const p = soort.selectedOptions[0].dataset.prijs;
+    document.getElementById('prijs-bedrag').textContent = p;
+    document.getElementById('prijs-uitleg').textContent = p.startsWith('€') ? 'Richtprijs, incl. 21% btw' : 'U krijgt eerst een offerte';
+  };
+  const vraag = new URLSearchParams(location.search);
+  if ([...soort.options].some((o) => o.value === vraag.get('soort'))) soort.value = vraag.get('soort');
+  if (vraag.get('rol') === 'notaris') document.getElementById('rol').value = 'Notaris';
+  toonPrijs();
+  soort.addEventListener('change', toonPrijs);
+
+  const keur = (v) => {
+    const ok = v.checkValidity() && (v.type === 'checkbox' || v.value.trim() !== '');
+    let m = document.getElementById(v.id + '-fout');
+    if (ok) { m?.remove(); v.removeAttribute('aria-invalid'); v.removeAttribute('aria-describedby'); return true; }
+    if (!m) { m = document.createElement('p'); m.className = 'fout'; m.id = v.id + '-fout'; v.closest('.veld').append(m); }
+    m.textContent = v.dataset.fout;
+    v.setAttribute('aria-invalid', 'true');
+    v.setAttribute('aria-describedby', m.id);
+    return false;
+  };
+  const verplicht = [...form.querySelectorAll('[required]')];
+  verplicht.forEach((v) => v.addEventListener('input', () => { if (v.hasAttribute('aria-invalid') && v.checkValidity()) keur(v); }));
+
+  // Voorlopig via het mailprogramma. Bij de bouw vervangen door een echte verzending.
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fout = verplicht.filter((v) => !keur(v));
+    if (fout.length) return fout[0].focus();
+    const regels = [...form.elements].filter((v) => v.name).map((v) => `${v.name}: ${v.tagName === 'SELECT' ? v.selectedOptions[0].textContent : v.value}`);
+    location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Aanvraag schatting: ' + soort.selectedOptions[0].textContent)}&body=${encodeURIComponent(regels.join('\n'))}`;
+    document.getElementById('status').textContent = `Uw mailprogramma opent met de aanvraag erin. Klik daar nog op verzenden. Opent er niets, mail dan naar ${form.dataset.mail}.`;
+  });
+</script>

@@ -1,0 +1,83 @@
+---
+// Prijslijst met het huisje ernaast. De daklijn neemt de vorm aan van de schatting onder de muis of focus.
+import { daken, euro } from '../data/site.js';
+const { items, metTekst = false } = Astro.props;
+const eerste = items[0];
+const punten = (d) => [...daken[d], [150, 98], [2, 98]].map((p) => p.join(',')).join(' ');
+---
+<div class="prijzen" data-daken={JSON.stringify(daken)}>
+  <div class="huis" aria-hidden="true">
+    <svg viewBox="0 0 152 100"><polygon points={punten(eerste.dak)} /></svg>
+    <p><span class="bedrag">{euro(eerste.prijs)}</span><span class="wat">{eerste.naam}</span></p>
+  </div>
+  <ul class="lijst">
+    {items.map((s) => (
+      <li data-groep={s.groep.join(' ')}>
+        <a href={`/?soort=${s.id}#aanvraag`} data-dak={s.dak} data-naam={s.naam} data-prijs={euro(s.prijs)}>
+          <svg class="mini" viewBox="0 0 152 100" aria-hidden="true"><polygon points={punten(s.dak)} /></svg>
+          <span class="naam">{s.naam}{metTekst && <span class="uitleg">{s.tekst}</span>}</span>
+          <span class="prijs">{euro(s.prijs)}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .prijzen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+  .huis { position: sticky; top: calc(var(--kop) + var(--space-xl)); }
+  svg { display: block; width: 100%; overflow: visible; }
+  polygon { fill: none; stroke: var(--mahonie); stroke-width: 1.8; stroke-linejoin: miter; }
+  .mini { display: none; }
+  .huis p { position: absolute; inset: auto 7% 14% 7%; display: flex; flex-direction: column; }
+  .bedrag { font: 300 clamp(2.5rem, 5vw, 4.75rem)/1 var(--font-titel); letter-spacing: -0.03em; }
+  .wat { margin-top: var(--space-xs); line-height: 1.3; }
+  li + li { border-top: 1px solid var(--lijn); }
+  a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); padding: 19px var(--space-md); margin-inline: calc(var(--space-md) * -1); text-decoration: none; transition: background-color 140ms var(--ease-out); }
+  .naam { font: 400 var(--text-title)/1.25 var(--font-titel); letter-spacing: -0.01em; }
+  .uitleg { display: block; margin-top: 4px; font: 400 var(--text-md)/1.5 var(--font-tekst); letter-spacing: 0; color: var(--gedempt); max-width: 46ch; }
+  .prijs { flex: none; font: 400 var(--text-title)/1.25 var(--font-titel); font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { a:hover { background: var(--zonlicht); } a:hover .uitleg { color: var(--mahonie); } }
+  a:focus-visible, a:active { background: var(--zonlicht); }
+  li[hidden] { display: none; }
+  @media (max-width: 860px) {
+    .prijzen { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    .huis { display: none; }
+    .mini { display: block; flex: none; width: 42px; align-self: flex-start; }
+    .mini polygon { stroke-width: 7; }
+    .prijs { margin-left: auto; }
+    a { gap: var(--space-md); padding-block: 17px; }
+  }
+</style>
+<script>
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.prijzen').forEach((el) => {
+    const daken = JSON.parse(el.dataset.daken);
+    const vorm = el.querySelector('.huis polygon');
+    const bedrag = el.querySelector('.bedrag');
+    const wat = el.querySelector('.wat');
+    let nu = daken[el.querySelector('[data-dak]').dataset.dak];
+    let raf = 0;
+    const teken = (d) => vorm.setAttribute('points', [...d, [150, 98], [2, 98]].map((p) => p.join(',')).join(' '));
+    const naar = (doel) => {
+      cancelAnimationFrame(raf);
+      if (rustig.matches) { nu = doel; return teken(doel); }
+      const van = nu, start = performance.now();
+      const stap = (t) => {
+        const k = Math.min(Math.max((t - start) / 320, 0), 1), e = 1 - (1 - k) ** 4;
+        nu = van.map(([x, y], i) => [x + (doel[i][0] - x) * e, y + (doel[i][1] - y) * e]);
+        teken(nu);
+        if (k < 1) raf = requestAnimationFrame(stap);
+      };
+      raf = requestAnimationFrame(stap);
+    };
+    const kies = (e) => {
+      const a = e.target.closest('[data-dak]');
+      if (!a || wat.textContent === a.dataset.naam) return;
+      bedrag.textContent = a.dataset.prijs;
+      wat.textContent = a.dataset.naam;
+      naar(daken[a.dataset.dak]);
+    };
+    el.addEventListener('pointerover', kies);
+    el.addEventListener('focusin', kies);
+  });
+</script>

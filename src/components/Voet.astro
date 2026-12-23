@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site.js';
+---
+<footer class="donker">
+  <div class="container">
+    <img class="merk" src="/schattingsexpert-logo-kalk.svg" alt="Schattingsexpert" width="420" height="142">
+    <div class="kolom">
+      <nav aria-label="Voettekst">
+        <a href="/schattingen/">Schattingen en prijzen</a><a href="/#werkwijze">Werkwijze</a><a href="/#alain">Over Alain</a><a href="/#vragen">Vragen</a>
+      </nav>
+      <a class="mail" href={`mailto:${site.mail}`}>{site.mail}</a>
+      <p>Schattingen in Gent en de gemeenten errond.</p>
+    </div>
+    <p class="bron">Foto's via Unsplash: <a href="https://unsplash.com/@iso_excited">iso_excited</a>, <a href="https://unsplash.com/@kauro">kauro</a>, <a href="https://unsplash.com/@tyrant_nihilus">tyrant_nihilus</a></p>
+  </div>
+</footer>
+<style>
+  footer { background: var(--mahonie); color: var(--kalk); padding-block: var(--space-3xl) var(--space-xl); }
+  .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+  .merk { width: min(100%, 420px); height: auto; }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-lg); }
+  a { text-decoration: none; }
+  nav a, .mail { display: inline-flex; align-items: center; min-height: 44px; }
+  .mail { font: 400 var(--text-title)/1.2 var(--font-titel); }
+  a:hover { color: var(--zonlicht); }
+  .bron { grid-column: 1 / -1; max-width: none; font-size: var(--text-sm); color: var(--huys-licht); }
+  .bron a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .container { grid-template-columns: minmax(0, 1fr); } .merk { max-width: 260px; } }
+</style>

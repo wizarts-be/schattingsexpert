@@ -1,0 +1,44 @@
+---
+const links = [['/schattingen/', 'Schattingen en prijzen'], ['/#werkwijze', 'Werkwijze'], ['/#alain', 'Over Alain'], ['/#vragen', 'Vragen']];
+const pad = Astro.url.pathname;
+---
+<header class="kop">
+  <div class="container rij">
+    <a class="logo" href="/" aria-label="Schattingsexpert, naar de homepage"><img src="/schattingsexpert-logo-mahonie.svg" alt="" width="136" height="46"></a>
+    <nav id="menu" aria-label="Hoofdmenu">
+      {links.map(([h, t]) => <a href={h} aria-current={pad === h ? 'page' : undefined}>{t}</a>)}
+    </nav>
+    <a class="knop klein" href="/#aanvraag"><span class="lang">Schatting aanvragen</span><span class="kort">Aanvragen</span></a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<style>
+  .kop { position: sticky; top: 0; z-index: 20; background: var(--kalk); }
+  .rij { display: flex; align-items: center; gap: var(--space-xl); height: var(--kop); }
+  .logo { flex: none; margin-right: auto; padding-block: var(--space-xs); }
+  .logo img { width: 136px; height: auto; }
+  nav { display: flex; gap: clamp(20px, 2.4vw, 36px); font-size: var(--text-sm); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; background: linear-gradient(var(--zonlicht), var(--zonlicht)) 0 calc(100% - 8px) / 0 3px no-repeat; transition: background-size 220ms var(--ease-out); }
+  nav a:hover, nav a[aria-current] { background-size: 100% 3px; }
+  .toggle, .kort { display: none; }
+  @media (max-width: 360px) { .rij .knop { padding-inline: 14px; flex: none; } .rij .logo img { width: 92px; } }
+  @media (max-width: 960px) {
+    .rij { gap: var(--space-sm); }
+    .knop { flex: none; }
+    .logo img { width: 112px; }
+    .lang { display: none; }
+    .kort { display: inline; }
+    .toggle { display: block; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; font-weight: 500; cursor: pointer; }
+    nav { display: none; position: absolute; inset: var(--kop) 0 auto; flex-direction: column; gap: 0; padding: var(--space-sm) var(--gutter) var(--space-xl); background: var(--kalk); border-bottom: 1px solid var(--lijn); }
+    nav.open { display: flex; }
+    nav a { min-height: 60px; font: 400 1.5rem/1.2 var(--font-titel); background: none; }
+  }
+</style>
+<script>
+  const knop = document.querySelector('.toggle');
+  const menu = document.getElementById('menu');
+  const zet = (open) => { menu.classList.toggle('open', open); knop.setAttribute('aria-expanded', String(open)); knop.textContent = open ? 'Sluiten' : 'Menu'; };
+  knop.addEventListener('click', () => zet(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) zet(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { zet(false); knop.focus(); } });
+</script>

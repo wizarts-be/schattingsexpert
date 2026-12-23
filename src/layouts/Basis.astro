@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site } from '../data/site.js';
+const { titel, omschrijving, schema } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const data = [{
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.naam, url: Astro.site.href, email: site.mail,
+  description: 'Onafhankelijke vastgoedschattingen in Gent en omgeving, voor particulieren en notarissen.',
+  areaServed: { '@type': 'City', name: 'Gent' }, founder: { '@type': 'Person', name: 'Alain Vandewalle', jobTitle: 'Beëdigd schatter-expert' },
+}, ...(schema ? [schema] : [])];
+---
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titel}</title>
+  <meta name="description" content={omschrijving}>
+  <meta name="robots" content="noindex">{/* weghalen bij livegang */}
+  <meta name="theme-color" content="#fffcf7">
+  <link rel="canonical" href={url}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/mozilla-headline-variabel.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:title" content={titel}>
+  <meta property="og:description" content={omschrijving}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={new URL('/og.jpg', Astro.site)}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+  <Kop />
+  <main id="inhoud"><slot /></main>
+  <Voet />
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+const { vragen } = Astro.props;
+---
+<div class="vragen">
+  {vragen.map(([v, a]) => (
+    <details>
+      <summary>{v}<svg viewBox="0 0 24 14" width="24" height="14" aria-hidden="true"><path d="M2 12 12 2.500 22 12" /></svg></summary>
+      <p>{a}</p>
+    </details>
+  ))}
+</div>
+<style>
+  details { border-bottom: 1px solid var(--lijn); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); padding-block: 22px; font: 400 var(--text-title)/1.25 var(--font-titel); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details:first-child summary { padding-top: 10px; }
+  svg { flex: none; transform: scaleY(-1); transition: transform 220ms var(--ease-out); }
+  path { fill: none; stroke: var(--mahonie); stroke-width: 2.2; }
+  details[open] svg { transform: none; }
+  summary:hover svg { background: var(--zonlicht); box-shadow: 0 0 0 9px var(--zonlicht); }
+  p { padding-bottom: var(--space-lg); }
+</style>

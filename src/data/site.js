@@ -1,0 +1,56 @@
+// Contactgegevens, dakvormen en prijzen op één plek.
+export const site = {
+  naam: 'Schattingsexpert',
+  mail: 'info@schattingsexpert.be',
+};
+
+// Dakvormen uit de logo-animatie. Elke vorm heeft 6 dakpunten, zodat ze in elkaar kunnen overgaan.
+// Coördinaten binnen 152 x 100.
+export const daken = {
+  woning: [[2, 44], [43.33, 30], [84.67, 16], [126, 2], [138, 23], [150, 44]],
+  duo: [[2, 40], [38, 6], [75, 38], [77, 38], [114, 6], [150, 40]],
+  blok: [[2, 30], [28, 4], [60, 4], [92, 4], [124, 4], [150, 30]],
+  kantoor: [[2, 38], [68, 38], [68, 6], [96, 6], [122, 6], [150, 6]],
+  fabriek: [[2, 40], [51, 10], [51, 34], [101, 10], [101, 34], [150, 10]],
+  grond: [[2, 90], [32, 90], [62, 90], [92, 90], [122, 90], [150, 90]],
+};
+
+// Voorlopige richtprijzen, incl. 21% btw.
+export const schattingen = [
+  { id: 'nalatenschap', naam: 'Nalatenschap (VLABEL)', prijs: 595, groep: ['particulier', 'notaris'], dak: 'woning', top: true,
+    tekst: 'Verslag voor de aangifte van nalatenschap, volgens de eisen van de Vlaamse Belastingdienst.' },
+  { id: 'echtscheiding', naam: 'Echtscheiding', prijs: 495, groep: ['particulier', 'notaris'], dak: 'duo', top: true,
+    tekst: 'Eén onafhankelijke waarde om het vermogen te verdelen.' },
+  { id: 'verdeling', naam: 'Verdeling of onverdeeldheid', prijs: 495, groep: ['notaris', 'particulier'], dak: 'duo',
+    tekst: 'Objectieve waarde wanneer mede-eigenaars uit onverdeeldheid treden.' },
+  { id: 'schenking', naam: 'Schenking', prijs: 495, groep: ['particulier', 'notaris'], dak: 'woning', top: true,
+    tekst: 'Onderbouwde waarde om met uw notaris te bespreken.' },
+  { id: 'uitgebreid', naam: 'Uitgebreid schattingsverslag', prijs: 450, groep: ['particulier'], dak: 'woning',
+    tekst: 'Rapport met plaatsbezoek en vergelijkingspunten.' },
+  { id: 'marktwaarde', naam: 'Marktwaarde van een woning', prijs: 295, groep: ['particulier'], dak: 'woning',
+    tekst: 'Indicatieve waarde met beknopt schriftelijk advies.' },
+  { id: 'aankoop-verkoop', naam: 'Aankoop of verkoop', prijs: 295, groep: ['particulier'], dak: 'woning', top: true,
+    tekst: 'Prijsadvies voor u een bod doet of verkoopt.' },
+  { id: 'appartement', naam: 'Appartement of studio', type: 'Appartement', prijs: 295, groep: ['particulier'], dak: 'blok', top: true,
+    tekst: 'Marktwaarde van één wooneenheid.' },
+  { id: 'bouwgrond', naam: 'Bouwgrond', type: 'Bouwgrond', prijs: 395, groep: ['particulier'], dak: 'grond', top: true,
+    tekst: 'Waarde van een standaard bouwperceel.' },
+  { id: 'renovatie', naam: 'Waarde na renovatie', prijs: 595, groep: ['particulier'], dak: 'woning',
+    tekst: 'Huidige en verwachte waarde, op basis van uw plannen.' },
+  { id: 'huurwaarde', naam: 'Huurwaarde', prijs: 225, groep: ['particulier'], dak: 'blok',
+    tekst: 'Advies over een marktconforme huurprijs.' },
+  { id: 'opbrengsteigendom', naam: 'Opbrengsteigendom', prijs: 695, groep: ['zakelijk'], dak: 'blok',
+    tekst: 'Analyse van huurinkomsten en rendement.' },
+  { id: 'handelspand', naam: 'Handelspand of kantoor', type: 'Handelspand', prijs: 695, groep: ['zakelijk'], dak: 'kantoor', top: true,
+    tekst: 'Waarde van commercieel vastgoed.' },
+  { id: 'industrieel', naam: 'Industrieel vastgoed', prijs: 895, groep: ['zakelijk'], dak: 'fabriek',
+    tekst: 'Magazijn, werkplaats of bedrijfsgebouw, na controle van het dossier.' },
+  { id: 'vennootschap', naam: 'Inbreng in een vennootschap', prijs: 695, groep: ['zakelijk', 'notaris'], dak: 'kantoor',
+    tekst: 'Waardering voor uw accountant of notaris.' },
+  { id: 'boekhouding', naam: 'Boekhouding en balans', prijs: 595, groep: ['zakelijk'], dak: 'kantoor',
+    tekst: 'Waardering voor interne of professionele rapportering.' },
+  { id: 'portefeuille', naam: 'Meerdere panden', prijs: 0, groep: ['zakelijk'], dak: 'fabriek',
+    tekst: 'Offerte volgens aantal en complexiteit.' },
+];
+
+export const euro = (n) => (n ? `€\u00a0${n}` : 'Op aanvraag');

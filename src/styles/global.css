@@ -1,0 +1,88 @@
+/* Hallmark · schattingsexpert.be · brand: huisstijl Aline (handboek 18/12) · posture: committed · hero: stage · signature: de daklijn uit het logo verandert mee met de schatting */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, the roofline carries the argument in hero, buttons and price list */
+@font-face { font-family: 'Mozilla Headline'; src: url('/fonts/mozilla-headline-variabel.woff2') format('woff2'); font-weight: 200 700; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: 'Mozilla Text'; src: url('/fonts/mozilla-text-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Mozilla Text'; src: url('/fonts/mozilla-text-medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --kalk: #fffcf7;
+  --huys: #ab9694;
+  --mahonie: #330505;
+  --zonlicht: #e9e35f;
+  --kalk-diep: #f5eee7;
+  --huys-licht: #d9cdc9;
+  --lijn: #e4dad3;
+  --gedempt: #6b5652;
+  --fout: #a3180f;
+
+  --font-titel: 'Mozilla Headline', 'Trebuchet MS', sans-serif;
+  --font-tekst: 'Mozilla Text', 'Trebuchet MS', sans-serif;
+
+  --text-display: clamp(2.75rem, 5.9vw, 5.5rem);
+  --text-section: clamp(2.125rem, 3.7vw, 3.25rem);
+  --text-title: clamp(1.375rem, 1.8vw, 1.625rem);
+  --text-lead: clamp(1.125rem, 1.45vw, 1.3125rem);
+  --text-md: 1.0625rem;
+  --text-sm: 0.9375rem;
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --container: 1440px;
+  --kop: 80px;
+  --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: calc(var(--kop) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--kalk); color: var(--mahonie); font: 400 var(--text-md)/1.6 var(--font-tekst); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-titel); font-weight: 400; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.025em; }
+h2 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; }
+h3 { font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.01em; }
+p { text-wrap: pretty; max-width: 62ch; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--mahonie); outline-offset: 3px; }
+.donker :focus-visible { outline-color: var(--zonlicht); }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.5; }
+.sla-over { position: absolute; left: var(--gutter); top: -100px; z-index: 30; background: var(--zonlicht); padding: var(--space-sm) var(--space-lg); }
+.sla-over:focus { top: var(--space-md); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Primaire knop: bij hover schuift het dak van het huisje omhoog en vult de knop. */
+.knop { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--zonlicht); color: var(--mahonie); font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer; transition: color 180ms var(--ease-out), transform 120ms var(--ease-out); }
+.knop::before { content: ''; position: absolute; z-index: -1; inset: -34px 0 0; background: var(--mahonie); clip-path: polygon(0 34px, 83% 0, 100% 34px, 100% 100%, 0 100%); transform: translateY(102%); transition: transform 380ms var(--ease-out); }
+.knop:active { transform: scale(0.98); }
+.knop:focus-visible { color: var(--mahonie); }
+.donker .knop::before { background: var(--kalk); }
+.knop.klein { min-height: 46px; padding: 0 24px; font-size: var(--text-sm); }
+@media (hover: hover) {
+  .knop:hover { color: var(--zonlicht); }
+  .donker .knop:hover { color: var(--mahonie); }
+  .knop:hover::before { transform: none; }
+}
+
+/* Tekstlink: geel betekent klikbaar. */
+.link { display: inline-block; padding-block: 12px; font-weight: 500; text-decoration: none; background: linear-gradient(var(--zonlicht), var(--zonlicht)) 0 calc(100% - 9px) / 100% 3px no-repeat; transition: background-size 220ms var(--ease-out); }
+@media (hover: hover) { .link:hover { background-size: 100% 26px; } }
+
+@media (max-width: 860px) { :root { --text-display: clamp(2rem, 10.3vw, 5rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
