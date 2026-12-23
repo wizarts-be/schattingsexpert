@@ -12,7 +12,7 @@ import { site } from '../data/site.js';
       <p>Schattingen in Gent en de gemeenten errond.</p>
     </div>
     <div class="onder">
-      <p>Btw {site.btw}</p>
+      <p>Schattingsexpert is een activiteit van <a class="bedrijf" href={site.bedrijf.url}>{site.bedrijf.naam}</a>, {site.bedrijf.adres}, btw {site.btw}</p>
       <a href="/privacy/">Privacybeleid</a>
       <a href="/privacy/#cookies">Cookies</a>
       <a class="maker" href="https://wizarts.be">Website door Wizarts</a>
@@ -30,6 +30,8 @@ import { site } from '../data/site.js';
   a:hover { color: var(--zonlicht); }
   .onder { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-xl); font-size: var(--text-sm); color: var(--huys-licht); }
   .onder a { display: inline-flex; align-items: center; min-height: 44px; }
+  .onder p { width: 100%; max-width: none; }
+  .onder .bedrijf { display: inline; padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
   .maker { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 760px) { .container { grid-template-columns: minmax(0, 1fr); } .merk { max-width: 260px; } .onder p { width: 100%; } .maker { margin-left: 0; width: 100%; } }
+  @media (max-width: 760px) { .container { grid-template-columns: minmax(0, 1fr); } .merk { max-width: 260px; } .maker { margin-left: 0; width: 100%; } }
 </style>

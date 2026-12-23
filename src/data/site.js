@@ -2,7 +2,8 @@
 export const site = {
   naam: 'Schattingsexpert',
   mail: 'info@schattingsexpert.be',
-  btw: 'BE 0XXX.XXX.XXX', // in te vullen voor livegang
+  btw: 'BE 0766.579.221',
+  bedrijf: { naam: 'Makelaarshuys BV', adres: 'Coupure 88, 9000 Gent', url: 'https://www.makelaarshuys.be' },
 };
 
 // Dakvormen uit de logo-animatie. Elke vorm heeft 6 dakpunten, zodat ze in elkaar kunnen overgaan.
