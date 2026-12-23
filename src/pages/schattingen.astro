@@ -1,12 +1,12 @@
 ---
-import { Picture } from 'astro:assets';
 import Basis from '../layouts/Basis.astro';
-import Prijslijst from '../components/Prijslijst.astro';
-import Vragen from '../components/Vragen.astro';
+import Prijsstraat from '../components/Prijsstraat.astro';
+import Verslagkeuze from '../components/Verslagkeuze.astro';
+import Bindend from '../components/Bindend.astro';
+import { Picture } from 'astro:assets';
+import huisje from '../assets/foto/pand-echtscheiding.jpg';
 import { schattingen } from '../data/site.js';
-import rij from '../assets/foto/rijwoningen.jpg';
 
-const filters = [['alle', 'Alle schattingen'], ['particulier', 'Voor particulieren'], ['notaris', 'Voor notarissen'], ['zakelijk', 'Voor bedrijven']];
 const vragen = [
   ['Wanneer betaal ik meer dan de richtprijs?', 'Bij bijzondere panden, meerdere percelen, complexe dossiers of een adres buiten de regio Gent maakt Alain eerst een offerte. U beslist daarna.'],
   ['Mijn situatie staat er niet bij. Wat nu?', 'Kies de schatting die het dichtst in de buurt komt en leg uw situatie uit in het formulier. Alain laat weten wat u nodig hebt.'],
@@ -16,106 +16,66 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
 <Basis titel="Schattingen en prijzen in Gent | Schattingsexpert" omschrijving="Alle vastgoedschattingen met hun prijs, incl. btw: nalatenschap, echtscheiding, schenking, appartement, bouwgrond en bedrijfsvastgoed in en rond Gent." schema={schema}>
   <section class="opening container">
     <h1>Schattingen en prijzen</h1>
-    <p class="lead">Kies waarvoor u de schatting nodig hebt. Elke prijs is een richtprijs, incl. 21% btw.</p>
-  </section>
-
-  <section class="overzicht container" aria-label="Prijslijst">
-    <div class="filters" role="group" aria-label="Toon schattingen">
-      {filters.map(([id, t], i) => <button type="button" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
-    </div>
-    <p class="vh" role="status" id="aantal"></p>
-    <Prijslijst items={schattingen} metTekst />
-  </section>
-
-  <section class="faq container">
-    <h2 data-in>Als uw situatie afwijkt</h2>
-    <Vragen vragen={vragen} />
+    <Prijsstraat />
   </section>
 
   <section class="verschil">
     <div class="container">
       <h2 data-in>Beknopt advies of uitgebreid verslag?</h2>
-      <table>
-        <thead><tr><td></td><th scope="col">Beknopt advies</th><th scope="col">Uitgebreid verslag</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Kies dit als</th><td>u wilt weten wat uw woning ongeveer waard is</td><td>u de waarde tegenover iemand anders moet onderbouwen</td></tr>
-          <tr><th scope="row">U krijgt</th><td>een indicatieve waarde met kort schriftelijk advies</td><td>een rapport met plaatsbezoek en vergelijkingspunten</td></tr>
-          <tr><th scope="row">Voor een nalatenschap</th><td>niet geschikt</td><td>vraag de VLABEL-schatting, die volgt extra vormvereisten</td></tr>
-          <tr class="som"><th scope="row">Prijs</th><td>€&nbsp;295</td><td>€&nbsp;450</td></tr>
-        </tbody>
-      </table>
+      <Verslagkeuze />
+      <p class="noot">Voor een nalatenschap zijn deze twee niet geschikt. Vraag dan de <a class="link" href="/aanvraag/?soort=nalatenschap">schatting voor een nalatenschap</a>, die volgt extra vormvereisten.</p>
     </div>
   </section>
 
-  <section class="vlabel">
-    <div class="container">
-      <div class="foto glijdt"><Picture src={rij} formats={['avif', 'webp']} widths={[600, 1000, 1500]} sizes="(max-width: 860px) 100vw, 720px" alt="Bakstenen rijwoningen in de avondzon" quality={70} /></div>
-      <div>
-        <h2 data-in>Wanneer is een schatting bindend?</h2>
-        <p class="lead">Alleen bij een nalatenschap, en als deze drie dingen kloppen:</p>
-        <ul>
-          <li>De schatter is erkend door de Vlaamse Belastingdienst.</li>
-          <li>Het verslag is goed gemotiveerd en volgt de wettelijke vormvereisten.</li>
-          <li>U voegt het toe wanneer u de aangifte indient. Later kan niet.</li>
-        </ul>
-        <a class="knop" href="/aanvraag/?soort=nalatenschap">Nalatenschap laten schatten</a>
-        <a class="link bronlink" href="https://www.vlaanderen.be/informatie-voor-erkende-schatters-experten">Lees de voorwaarden op vlaanderen.be</a>
-      </div>
+  <section class="bindend container">
+    <div class="tekst">
+      <h2 data-in>Wanneer is een schatting bindend?</h2>
+      <p class="lead">Alleen bij een nalatenschap, en als deze drie dingen samen kloppen. Dan volgt de Vlaamse Belastingdienst de waarde.</p>
+      <a class="knop" href="/aanvraag/?soort=nalatenschap">Nalatenschap laten schatten</a>
+      <a class="link" href="https://www.vlaanderen.be/informatie-voor-erkende-schatters-experten">Lees de voorwaarden op vlaanderen.be</a>
     </div>
+    <Bindend />
   </section>
 
+  <section class="anders">
+    <div class="fotokader" data-in><div class="foto glijdt"><Picture src={huisje} formats={['avif', 'webp']} widths={[600, 1000, 1500, 2000]} sizes="(max-width: 860px) 100vw, 56vw" alt="Klein bakstenen huis met trapgevel, geklemd tussen twee grotere panden" quality={70} /></div></div>
+    <div class="uitleg">
+      <h2 data-in>Als uw situatie afwijkt</h2>
+      {vragen.map(([v, a]) => <div><h3>{v}</h3><p>{a}</p></div>)}
+    </div>
+  </section>
 </Basis>
 <style>
-  .opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; padding-block: var(--space-2xl); }
-  .overzicht { padding-bottom: var(--space-3xl); }
-  .filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xl); }
-  .filters button { min-height: 46px; padding: 0 20px; border: 1px solid var(--mahonie); border-radius: 23px; background: none; cursor: pointer; transition: background-color 140ms var(--ease-out); }
-  .filters button:hover { background: var(--zonlicht); }
-  .filters button[aria-pressed='true'] { background: var(--mahonie); color: var(--kalk); }
+  .opening { padding-block: var(--space-lg) var(--space-4xl); }
+  h1 { margin-bottom: var(--space-lg); }
+  .noot { max-width: none; margin-top: var(--space-xl); }
+  .noot .link { display: inline; padding-block: 0 3px; background-position: 0 100%; }
 
   .verschil { background: var(--kalk-diep); padding-block: var(--space-3xl); }
-  table { width: 100%; margin-top: var(--space-xl); border-collapse: collapse; text-align: left; table-layout: fixed; }
-  thead th { font: 400 var(--text-title)/1.2 var(--font-titel); }
-  th, td { padding: 20px var(--space-lg) 20px 0; vertical-align: top; }
-  tbody tr { border-top: 1px solid var(--huys-licht); }
-  tbody th { font-weight: 500; }
-  .som td { font: 300 clamp(2rem, 4vw, 3.5rem)/1.1 var(--font-titel); letter-spacing: -0.02em; }
 
-  .vlabel { background: var(--huys); }
-  .vlabel .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; }
-  .foto { height: 640px; margin-top: var(--space-2xl); margin-left: calc(var(--gutter) * -1); clip-path: polygon(0 40%, 83% 0, 100% 22%, 100% 100%, 0 100%); }
-  .vlabel .container > div:last-child { padding-block: var(--space-3xl); }
-  .bronlink { display: block; width: fit-content; margin-top: var(--space-md); }
-  .vlabel .lead { margin-block: var(--space-lg); }
-  .vlabel ul { display: grid; gap: var(--space-md); margin-bottom: var(--space-lg); padding-left: 1.2em; list-style: disc; }
+  .bindend { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: end; padding-block: var(--space-4xl); }
+  .tekst { display: grid; justify-items: start; }
+  .tekst .lead { margin-block: var(--space-lg); }
+  .tekst .link { margin-top: var(--space-md); }
 
-  .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); padding-bottom: var(--space-4xl); align-items: start; }
+  .anders { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; padding-bottom: var(--space-3xl); }
+  .foto { height: min(46vw, 760px); overflow: clip; clip-path: polygon(0 30%, 78% 0, 100% 24%, 100% 100%, 0 100%); }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .uitleg { display: grid; gap: var(--space-lg); max-width: 520px; padding-right: var(--gutter); }
+  .uitleg h3 { margin-bottom: var(--space-xs); }
+  /* Het dak vouwt open zodra de foto in beeld komt. */
+  :global(.beweegt) .foto { clip-path: polygon(0 100%, 78% 100%, 100% 100%, 100% 100%, 0 100%); transition: clip-path 900ms var(--ease-out); }
+  :global(.beweegt) .in .foto { clip-path: polygon(0 30%, 78% 0, 100% 24%, 100% 100%, 0 100%); }
 
   @media (max-width: 860px) {
-    .opening, .vlabel .container, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-    .opening { padding-block: var(--space-xl) var(--space-lg); }
-    .overzicht { padding-bottom: var(--space-3xl); }
-    .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter); margin-bottom: var(--space-md); scrollbar-width: none; }
-    .filters button { flex: none; }
-    .foto { height: 80vw; margin: var(--space-xl) calc(var(--gutter) * -1) 0; }
-    .vlabel .container > div:last-child { padding-block: var(--space-lg) var(--space-2xl); }
-    .faq { padding-bottom: var(--space-3xl); }
-    thead td, tbody th { width: auto; }
-    table, thead, tbody { display: block; }
-    tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); padding-block: var(--space-md); }
-    thead td { display: none; }
-    tbody th { grid-column: 1 / -1; padding: 0 0 var(--space-xs); }
-    tbody td, thead th { padding: 0; }
+    .opening { padding-block: var(--space-lg) var(--space-3xl); }
+    h1 { margin-bottom: var(--space-lg); }
+    .noot { margin-top: var(--space-md); }
+    .verschil { padding-block: var(--space-2xl); }
+    .bindend, .anders { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    .bindend { padding-block: var(--space-3xl); }
+    .foto { height: 88vw; }
+    .uitleg { padding-inline: var(--gutter); }
+    .anders { gap: var(--space-lg); padding-bottom: var(--space-xl); }
   }
 </style>
-<script>
-  const knoppen = [...document.querySelectorAll('[data-filter]')];
-  const rijen = [...document.querySelectorAll('[data-groep]')];
-  const filter = (id) => {
-    knoppen.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.filter === id)));
-    rijen.forEach((r) => { r.hidden = id !== 'alle' && !r.dataset.groep.split(' ').includes(id); });
-    document.getElementById('aantal').textContent = `${rijen.filter((r) => !r.hidden).length} schattingen getoond`;
-    document.querySelector('.prijzen').dispatchEvent(new Event('gefilterd'));
-  };
-  knoppen.forEach((k) => k.addEventListener('click', () => filter(k.dataset.filter)));
-</script>

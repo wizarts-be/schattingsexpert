@@ -1,0 +1,53 @@
+---
+// Eén blad naast een heel verslag: het verschil is te zien voor u het leest.
+import { schattingen, euro } from '../data/site.js';
+const prijs = (id) => euro(schattingen.find((s) => s.id === id).prijs);
+---
+<div class="keuze">
+  <article>
+    <div class="tafel" data-in aria-hidden="true">
+      <svg class="blad" viewBox="0 0 300 400"><path class="huis" d="M36 128V82L156 48l32 28v52M22 128h180" /><path class="tekst" d="M22 176h256M22 198h232M22 220h160" /><text x="22" y="300">Indicatieve waarde</text></svg>
+    </div>
+    <h3>Beknopt advies</h3>
+    <p class="prijs">{prijs('marktwaarde')}</p>
+    <p>U wilt weten wat uw woning ongeveer waard is. U krijgt een indicatieve waarde met kort schriftelijk advies.</p>
+    <a class="link" href="/aanvraag/?soort=marktwaarde">Beknopt advies aanvragen</a>
+  </article>
+  <article>
+    <div class="tafel" data-in aria-hidden="true">
+      <span class="blad los" style="--x:92%;--h:15deg;--w:320ms"></span>
+      <span class="blad los tint" style="--x:64%;--h:9deg;--w:240ms"></span>
+      <span class="blad los" style="--x:36%;--h:4deg;--w:160ms"></span>
+      <span class="blad los tint" style="--x:8%;--h:-1deg;--w:80ms"></span>
+      <svg class="blad" style="--x:-20%;--h:-6deg" viewBox="0 0 300 400"><path class="huis" d="M36 128V82L156 48l32 28v52M22 128h180" /><g class="punten"><path d="M22 206v-22l34-11 11 11v22z" /><path d="M110 206v-22l17-11 17 11v22z" /><path d="M192 206v-31h25v9h22v22z" /></g><path class="tekst" d="M22 246h256M22 268h232M22 290h248M22 312h160" /></svg>
+    </div>
+    <h3>Uitgebreid verslag</h3>
+    <p class="prijs">{prijs('uitgebreid')}</p>
+    <p>U moet de waarde tegenover iemand anders onderbouwen. Alain komt langs en maakt een rapport met vergelijkingspunten.</p>
+    <a class="link" href="/aanvraag/?soort=uitgebreid">Uitgebreid verslag aanvragen</a>
+  </article>
+</div>
+<style>
+  .keuze { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--space-xl); }
+  article { display: grid; justify-items: start; align-content: start; }
+  .tafel { position: relative; width: 100%; height: 330px; margin-bottom: var(--space-lg); border-bottom: 3px solid var(--mahonie); overflow: clip; }
+  .blad { --x: 0%; --h: -3deg; position: absolute; left: 24px; top: 40px; width: 250px; height: 334px; background: var(--kalk); transform: translateX(var(--x)) rotate(var(--h)); transform-origin: 50% 100%; }
+  article:last-child .blad { left: 90px; }
+  .tint { background: var(--huys-licht); }
+  path { fill: none; stroke: var(--mahonie); stroke-width: 3; }
+  .tekst { stroke: var(--huys-licht); stroke-width: 7; }
+  .punten path { fill: var(--huys-midden); stroke: none; }
+  text { fill: var(--mahonie); font: 400 22px var(--font-titel); }
+  .prijs { margin-block: var(--space-xs) var(--space-md); font: 300 clamp(3.5rem, 6vw, 5.25rem)/1 var(--font-titel); letter-spacing: -0.035em; }
+  article > p:not(.prijs) { max-width: 40ch; }
+  .link { margin-top: var(--space-sm); }
+  /* Het ene blad glijdt erop, het verslag waaiert open. */
+  :global(.beweegt) .blad { transform: translate(0, 110%) rotate(0); transition: transform 900ms var(--ease-out) var(--w, 0ms); }
+  :global(.beweegt) .in .blad { transform: translateX(var(--x)) rotate(var(--h)); }
+  @media (max-width: 860px) {
+    .keuze { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+    .tafel { height: 230px; }
+    .blad { width: 170px; height: 227px; top: 30px; left: 16px; }
+    article:last-child .blad { left: 48px; width: 120px; height: 172px; top: 72px; }
+  }
+</style>
