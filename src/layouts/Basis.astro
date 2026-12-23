@@ -36,5 +36,15 @@ const data = [{
   <Kop />
   <main id="inhoud"><slot /></main>
   <Voet />
+  <script is:inline>
+    // Blokken met data-in krijgen de klasse "in" zodra ze in beeld komen. Zonder script of bij minder beweging staat alles er gewoon.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('beweegt');
+      const kijk = new IntersectionObserver((lijst) => lijst.forEach((e) => {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); kijk.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -18% 0px' });
+      document.querySelectorAll('[data-in]').forEach((el) => kijk.observe(el));
+    }
+  </script>
 </body>
 </html>

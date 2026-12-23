@@ -1,0 +1,42 @@
+---
+const { kop: Kop = 'h3' } = Astro.props;
+---
+<ol>
+  <li data-in>
+    <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="schets" d="M2 99V44L126 2l24 42v55" /></svg>
+    <div class="uitleg"><Kop>U vraagt aan</Kop><p>U kiest het doel en geeft het adres. De richtprijs ziet u meteen.</p></div>
+  </li>
+  <li data-in>
+    <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M2 99V44L126 2l24 42v55" /><path d="M22 99V62h24v37M70 80V58h22v22zM112 80V58h22v22z" /></svg>
+    <div class="uitleg"><Kop>Alain komt langs</Kop><p>Eerst gaat hij na wat uw notaris of VLABEL vraagt. Daarna bezoekt hij het pand.</p></div>
+  </li>
+  <li data-in>
+    <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="vol" d="M2 99V44L126 2l24 42v55z" /><text x="18" y="86">€</text></svg>
+    <div class="uitleg"><Kop>U krijgt het verslag</Kop><p>Met de waarde, de vergelijkingspunten en de motivering.</p></div>
+  </li>
+</ol>
+<style>
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-2xl); }
+  svg { display: block; width: 100%; height: 190px; padding-right: 26%; border-bottom: 3px solid var(--mahonie); overflow: visible; }
+  path { fill: none; stroke: var(--mahonie); vector-effect: non-scaling-stroke; stroke-width: 3px; }
+  .schets { stroke-dasharray: 7 7; }
+  .vol { fill: var(--mahonie); }
+  text { fill: var(--kalk); font: 300 46px var(--font-titel); }
+  h2, h3 { margin-block: var(--space-lg) var(--space-xs); font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.01em; }
+  p { max-width: 32ch; padding-right: var(--space-lg); }
+  /* De lijn loopt van links naar rechts door en tekent de drie huizen na elkaar. */
+  :global(.beweegt) svg { clip-path: inset(-6px 100% -6px -3px); transition: clip-path 800ms cubic-bezier(0.5, 0.1, 0.4, 1) var(--na, 0ms); }
+  :global(.beweegt) .uitleg { opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease-out) calc(var(--na, 0ms) + 350ms), transform 500ms var(--ease-out) calc(var(--na, 0ms) + 350ms); }
+  li:nth-child(2) { --na: 700ms; }
+  li:nth-child(3) { --na: 1400ms; }
+  :global(.beweegt) .in svg { clip-path: inset(-6px -3px); }
+  :global(.beweegt) .in .uitleg { opacity: 1; transform: none; }
+  @media (max-width: 860px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); }
+    li, li:nth-child(n) { --na: 0ms; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-lg); }
+    svg { width: 96px; height: auto; padding: 0; align-self: start; }
+    path { stroke-width: 2.500px; }
+    h2, h3 { margin: 0 0 4px; }
+    p { padding: 0; }
+  }
+</style>

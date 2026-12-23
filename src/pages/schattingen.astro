@@ -28,13 +28,13 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
   </section>
 
   <section class="faq container">
-    <h2>Als uw situatie afwijkt</h2>
+    <h2 data-in>Als uw situatie afwijkt</h2>
     <Vragen vragen={vragen} />
   </section>
 
   <section class="verschil">
     <div class="container">
-      <h2>Beknopt advies of uitgebreid verslag?</h2>
+      <h2 data-in>Beknopt advies of uitgebreid verslag?</h2>
       <table>
         <thead><tr><td></td><th scope="col">Beknopt advies</th><th scope="col">Uitgebreid verslag</th></tr></thead>
         <tbody>
@@ -49,16 +49,16 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
 
   <section class="vlabel">
     <div class="container">
-      <div class="foto"><Picture src={rij} formats={['avif', 'webp']} widths={[600, 1000, 1500]} sizes="(max-width: 860px) 100vw, 720px" alt="Bakstenen rijwoningen in de avondzon" quality={70} /></div>
+      <div class="foto glijdt"><Picture src={rij} formats={['avif', 'webp']} widths={[600, 1000, 1500]} sizes="(max-width: 860px) 100vw, 720px" alt="Bakstenen rijwoningen in de avondzon" quality={70} /></div>
       <div>
-        <h2>Wanneer is een schatting bindend?</h2>
+        <h2 data-in>Wanneer is een schatting bindend?</h2>
         <p class="lead">Alleen bij een nalatenschap, en als deze drie dingen kloppen:</p>
         <ul>
           <li>De schatter is erkend door de Vlaamse Belastingdienst.</li>
           <li>Het verslag is goed gemotiveerd en volgt de wettelijke vormvereisten.</li>
           <li>U voegt het toe wanneer u de aangifte indient. Later kan niet.</li>
         </ul>
-        <a class="knop" href="/contact/?soort=nalatenschap">Nalatenschap laten schatten</a>
+        <a class="knop" href="/aanvraag/?soort=nalatenschap">Nalatenschap laten schatten</a>
         <a class="link bronlink" href="https://www.vlaanderen.be/informatie-voor-erkende-schatters-experten">Lees de voorwaarden op vlaanderen.be</a>
       </div>
     </div>

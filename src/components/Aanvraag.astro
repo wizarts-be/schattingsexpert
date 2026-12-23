@@ -102,7 +102,6 @@ import { schattingen, euro, site } from '../data/site.js';
   const vraag = new URLSearchParams(location.search);
   if ([...soort.options].some((o) => o.value === vraag.get('soort'))) soort.value = vraag.get('soort');
   if (vraag.get('rol') === 'notaris') document.getElementById('rol').value = 'Notaris';
-  try { document.getElementById('adres').value = sessionStorage.getItem('adres') || ''; } catch {}
   toonPrijs();
   soort.addEventListener('change', toonPrijs);
 

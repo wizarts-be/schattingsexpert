@@ -18,5 +18,8 @@ const { vragen } = Astro.props;
   path { fill: none; stroke: var(--mahonie); stroke-width: 2.2; }
   details[open] svg { transform: none; }
   summary:hover svg { background: var(--zonlicht); box-shadow: 0 0 0 9px var(--zonlicht); }
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete; }
+  details[open]::details-content { block-size: auto; }
   p { padding-bottom: var(--space-lg); }
 </style>

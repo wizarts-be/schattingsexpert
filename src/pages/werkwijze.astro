@@ -1,0 +1,16 @@
+---
+// Voorlopige pagina, opgebouwd uit de blokken van de homepage.
+import Basis from '../layouts/Basis.astro';
+import Stappen from '../components/Stappen.astro';
+---
+<Basis titel="Werkwijze | Schattingsexpert" omschrijving="Hoe een vastgoedschatting verloopt, van uw aanvraag tot het verslag.">
+  <section class="container pagina">
+    <h1>Van aanvraag tot verslag</h1>
+    <Stappen kop="h2" />
+    <p class="actie"><a class="knop" href="/aanvraag/">Schatting aanvragen</a></p>
+  </section>
+</Basis>
+<style>
+  .pagina { min-height: 60vh; padding-block: var(--space-3xl) var(--space-4xl); }
+  .actie { margin-top: var(--space-2xl); }
+</style>

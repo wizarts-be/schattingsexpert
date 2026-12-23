@@ -1,0 +1,46 @@
+---
+// Tekening van wat u krijgt: het verslag. Bewust zonder cijfers of namen.
+---
+<div class="verslag" data-in role="img" aria-label="Tekening van een schattingsverslag met een schets van het pand, vergelijkingspunten, een motivering en de geschatte waarde">
+  <div class="vlak"></div>
+  <div class="blad achter"></div>
+  <svg class="blad" viewBox="0 0 400 540" aria-hidden="true">
+    <text class="titel" x="36" y="62">Schattingsverslag</text>
+    <path class="lijn" pathLength="1" d="M70 212V136L276 82l54 46v84M36 212h328" />
+    <path class="lijn twee" pathLength="1" d="M104 212v-48h34v48M182 190v-34h38v34zM258 190v-34h38v34z" />
+    <text x="36" y="258">Vergelijkingspunten</text>
+    <g class="punten">
+      <path d="M36 316v-24l38-12 12 12v24z" /><path d="M150 316v-24l19-12 19 12v24z" /><path d="M264 316v-34h28v10h24v24z" />
+    </g>
+    <text x="36" y="362">Motivering</text>
+    <path class="tekst" d="M36 382h328M36 400h306M36 418h190" />
+    <rect class="waarde" x="0" y="452" width="400" height="88" />
+    <text class="licht" x="36" y="504">Geschatte waarde</text>
+    <text class="licht euro" x="364" y="510" text-anchor="end">€</text>
+  </svg>
+</div>
+<style>
+  .verslag { position: relative; height: 640px; overflow: clip; }
+  .vlak { position: absolute; inset: 0; background: var(--huys-licht); clip-path: polygon(0 22%, 83% 0, 100% 14%, 100% 100%, 0 100%); }
+  .blad { position: absolute; left: 50%; bottom: 44px; width: min(66%, 370px); aspect-ratio: 400 / 540; background: var(--kalk); transform: translateX(-50%) rotate(-2deg); }
+  .achter { background: var(--kalk-diep); transform: translateX(-46%) rotate(4deg); }
+  text { fill: var(--mahonie); font: 500 15px var(--font-tekst); }
+  .titel { font: 400 30px var(--font-titel); letter-spacing: -0.02em; }
+  path { fill: none; stroke: var(--mahonie); stroke-width: 3; }
+  .tekst { stroke: var(--huys-licht); stroke-width: 7; }
+  .punten path { fill: var(--huys-licht); stroke: none; }
+  .waarde { fill: var(--mahonie); }
+  .licht { fill: var(--kalk); font-size: 19px; }
+  .euro { font: 300 42px var(--font-titel); }
+  /* Eerst het vlak, dan schuiven de bladen erin, dan wordt het pand getekend. */
+  :global(.beweegt) .vlak { transform: translateY(100%); transition: transform 900ms var(--ease-out); }
+  :global(.beweegt) .blad { transform: translate(-50%, 120%) rotate(-9deg); transition: transform 1000ms var(--ease-out) 300ms; }
+  :global(.beweegt) .achter { transform: translate(-46%, 120%) rotate(14deg); transition-delay: 200ms; }
+  :global(.beweegt) .lijn { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1300ms ease-in-out 950ms; }
+  :global(.beweegt) .twee { transition-delay: 1700ms; }
+  :global(.beweegt) .in .vlak { transform: none; }
+  :global(.beweegt) .in .blad { transform: translateX(-50%) rotate(-2deg); }
+  :global(.beweegt) .in .achter { transform: translateX(-46%) rotate(4deg); }
+  :global(.beweegt) .in .lijn { stroke-dashoffset: 0; }
+  @media (max-width: 860px) { .verslag { height: 118vw; max-height: 640px; margin-inline: calc(var(--gutter) * -1); } .blad { bottom: 7vw; } }
+</style>

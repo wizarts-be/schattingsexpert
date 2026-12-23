@@ -80,6 +80,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .link { display: inline-block; padding-block: 12px; font-weight: 500; text-decoration: none; background: linear-gradient(var(--zonlicht), var(--zonlicht)) 0 calc(100% - 9px) / 100% 3px no-repeat; transition: background-size 220ms var(--ease-out); }
 @media (hover: hover) { .link:hover { background-size: 100% 26px; } }
 
+/* Beweging: titels schuiven achter een rand vandaan, foto's glijden trager mee dan de pagina. */
+.beweegt h2[data-in] { clip-path: inset(-0.1em 0 100% 0); transform: translateY(0.7em); transition: clip-path 800ms var(--ease-out), transform 800ms var(--ease-out); }
+.beweegt h2[data-in].in { clip-path: inset(-0.1em 0 -0.3em 0); transform: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .glijdt img { animation: glijd linear both; animation-timeline: view(); }
+    @keyframes glijd { from { transform: translateY(-6%) scale(1.13); } to { transform: translateY(6%) scale(1.13); } }
+  }
+}
+
 @media (max-width: 860px) { :root { --text-display: clamp(2rem, 10.3vw, 5rem); } }
 
 @media (prefers-reduced-motion: reduce) {

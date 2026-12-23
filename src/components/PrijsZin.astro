@@ -21,24 +21,24 @@ const een = keuzes[0];
 ---
 <div class="prijszin" data-daken={JSON.stringify(daken)}>
   <div class="tekst">
-    <h2>Wat kost een schatting?</h2>
+    <h2 data-in>Wat kost een schatting?</h2>
     <p class="zin">Voor <br class="smal"><span class="keuze"><span class="gekozen">{een.zin}</span><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" /></svg><select aria-label="Waarvoor is de schatting?">
       {keuzes.map((k) => <option value={k.id} data-dak={k.dak} data-prijs={euro(k.prijs)}>{k.zin}</option>)}
     </select></span><br> betaalt u <span class="bedrag">{euro(een.prijs)}</span>.</p>
     <p class="noot">Richtprijs, incl. 21% btw.</p>
     <div class="acties">
-      <a class="knop" href={`/contact/?soort=${een.id}`}>Deze schatting aanvragen</a>
+      <a class="knop" href={`/aanvraag/?soort=${een.id}`}>Deze schatting aanvragen</a>
       <a class="link" href="/schattingen/">Alle {schattingen.length} schattingen</a>
     </div>
     <p class="vh" role="status"></p>
   </div>
-  <div class="beeld">
+  <div class="beeldkader"><div class="beeld glijdt">
     {keuzes.map((k, i) => (
       <div class:list={['foto', { aan: i === 0 }]} data-id={k.id}>
         <Picture src={k.foto} formats={['avif', 'webp']} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 680px" alt="" quality={70} />
       </div>
     ))}
-  </div>
+  </div></div>
 </div>
 <style>
   .prijszin { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
@@ -75,15 +75,24 @@ const een = keuzes[0];
     beeld.style.clipPath = `polygon(${punten.join(',')},100% 100%,0 100%)`;
   };
   const begin = daken[select.options[0].dataset.dak];
-  const naar = maakDak(teken, begin);
-  teken(begin);
+  // Het dak komt pas omhoog als de foto in beeld is.
+  const beweegt = document.documentElement.classList.contains('beweegt');
+  const plat = begin.map(([x]) => [x, 130]);
+  const naar = maakDak(teken, beweegt ? plat : begin);
+  let staat = !beweegt;
+  teken(beweegt ? plat : begin);
+  if (beweegt) new IntersectionObserver((l, o) => {
+    if (!l[0].isIntersecting) return;
+    o.disconnect(); staat = true;
+    naar(daken[select.selectedOptions[0].dataset.dak], 1000);
+  }, { rootMargin: '0px 0px -25% 0px' }).observe(el.querySelector('.beeldkader'));
   const kies = () => {
     const o = select.selectedOptions[0];
     el.querySelector('.gekozen').textContent = o.text;
     el.querySelector('.bedrag').textContent = o.dataset.prijs;
-    el.querySelector('.knop').href = `/contact/?soort=${o.value}`;
+    el.querySelector('.knop').href = `/aanvraag/?soort=${o.value}`;
     el.querySelectorAll('.foto').forEach((f) => f.classList.toggle('aan', f.dataset.id === o.value));
-    naar(daken[o.dataset.dak]);
+    if (staat) naar(daken[o.dataset.dak]);
   };
   select.addEventListener('change', () => { kies(); el.querySelector('[role=status]').textContent = `${select.selectedOptions[0].dataset.prijs}`; });
   addEventListener('pageshow', kies);

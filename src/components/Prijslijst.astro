@@ -13,7 +13,7 @@ const punten = (d) => [...daken[d], [150, 98], [2, 98]].map((p) => p.join(',')).
   <ul class="lijst">
     {items.map((s) => (
       <li data-groep={s.groep.join(' ')}>
-        <a href={`/contact/?soort=${s.id}`} data-dak={s.dak} data-naam={s.naam} data-prijs={euro(s.prijs)}>
+        <a href={`/aanvraag/?soort=${s.id}`} data-dak={s.dak} data-naam={s.naam} data-prijs={euro(s.prijs)}>
           <svg class="mini" viewBox="0 0 152 100" aria-hidden="true"><polygon points={punten(s.dak)} /></svg>
           <span class="naam">{s.naam}{metTekst && <span class="uitleg">{s.tekst}</span>}</span>
           <span class="prijs">{euro(s.prijs)}</span>

@@ -1,5 +1,5 @@
 ---
-const links = [['/schattingen/', 'Schattingen en prijzen'], ['/over-ons/', 'Over ons'], ['/contact/', 'Contact']];
+const links = [['/schattingen/', 'Schattingen en prijzen'], ['/werkwijze/', 'Werkwijze'], ['/over-ons/', 'Over ons'], ['/vragen/', 'Vragen']];
 const pad = Astro.url.pathname;
 ---
 <header class="kop">
@@ -8,7 +8,7 @@ const pad = Astro.url.pathname;
     <nav id="menu" aria-label="Hoofdmenu">
       {links.map(([h, t]) => <a href={h} aria-current={pad === h ? 'page' : undefined}>{t}</a>)}
     </nav>
-    <a class="knop klein" href="/contact/"><span class="lang">Schatting aanvragen</span><span class="kort">Aanvragen</span></a>
+    <a class="knop klein" href="/aanvraag/"><span class="lang">Schatting aanvragen</span><span class="kort">Aanvragen</span></a>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>

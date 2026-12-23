@@ -1,45 +1,41 @@
 ---
 import { Picture } from 'astro:assets';
 import Basis from '../layouts/Basis.astro';
+import { vragen, schema } from '../data/vragen.js';
+import rij from '../assets/foto/rijwoningen.jpg';
+import Stappen from '../components/Stappen.astro';
+import Verslag from '../components/Verslag.astro';
 import PrijsZin from '../components/PrijsZin.astro';
 import Vragen from '../components/Vragen.astro';
 import portret from '../assets/foto/tijdelijk-portret.png';
 import gent from '../assets/foto/gent-reep.jpg';
 
-const vragen = [
-  ['Moet de Vlaamse Belastingdienst de schatting aanvaarden?', 'Voor een nalatenschap is ze bindend als drie voorwaarden samen vervuld zijn: de schatter is erkend, het verslag is goed gemotiveerd en volgt de wettelijke vormvereisten, en u voegt het bij de aangifte op het moment dat u die indient.'],
-  ['Hoeveel tijd heb ik voor de aangifte van nalatenschap?', 'Vier maanden als het overlijden in België plaatsvond. Een schatting aanvragen verlengt die termijn niet. Geef de datum van overlijden daarom mee in uw aanvraag.'],
-  ['Is een schatting ook bindend bij een schenking?', 'Nee. De regeling voor bindende schattingen geldt alleen voor nalatenschappen. Bij een schenking gebruikt u het verslag om de waarde met uw notaris te bespreken.'],
-  ['Kan de prijs nog veranderen?', 'De prijzen op deze site zijn richtprijzen, incl. 21% btw. Voor bijzondere panden, meerdere percelen of een adres buiten de regio krijgt u eerst een offerte. Alain bevestigt de prijs altijd voor hij begint.'],
-  ['Wie krijgt mijn verslag te zien?', 'Alain bezorgt het alleen aan wie de schatting aanvraagt. U beslist daarna wie het krijgt: uw notaris, uw familie of, bij een nalatenschap, de Belastingdienst.'],
-];
-const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: vragen.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 <Basis titel="Vastgoedschatting in Gent | Schattingsexpert" omschrijving="Laat uw woning, appartement of grond in Gent schatten door een beëdigd schatter-expert. Voor nalatenschap, verdeling of verkoop, met de prijs vooraf." schema={schema}>
   <section class="hero container">
     <div class="tekst">
       <h1>Vastgoedschatting<br>in Gent</h1>
       <p class="lead">Een onderbouwde waarde voor uw nalatenschap, verdeling of verkoop.</p>
-      <a class="knop" href="/contact/">Schatting aanvragen</a>
+      <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
     </div>
-    <div class="huis">
-      <Picture src={gent} formats={['avif', 'webp']} widths={[640, 1000, 1400, 2000, 2800]} sizes="(max-width: 1440px) 92vw, 1312px" alt="Rij herenhuizen langs het water in Gent, met de Sint-Baafskathedraal erachter" loading="eager" fetchpriority="high" quality={70} />
+    <div class="huis glijdt">
+      <Picture src={gent} formats={['avif', 'webp']} widths={[640, 1000, 1400, 2000, 2800]} sizes="(max-width: 1440px) 92vw, 1312px" alt="Rij herenhuizen langs het water in Gent" loading="eager" fetchpriority="high" quality={70} />
     </div>
   </section>
 
   <section class="straat">
     <div class="container">
-      <h2>Voor wie is de schatting?</h2>
-      <div class="huizen">
+      <h2 data-in>Voor wie is de schatting?</h2>
+      <div class="huizen" data-in>
         <article class="pand particulier donker">
           <h3>U hebt een woning geërfd</h3>
           <p>De waarde moet in de aangifte van nalatenschap, binnen vier maanden na het overlijden. Alain schat ze volgens de regels van de Vlaamse Belastingdienst.</p>
-          <a class="knop" href="/contact/?soort=nalatenschap">Nalatenschap laten schatten</a>
+          <a class="knop" href="/aanvraag/?soort=nalatenschap">Nalatenschap laten schatten</a>
         </article>
         <article class="pand notaris">
           <h3>U bent notaris</h3>
           <p>U geeft het dossier door, Alain regelt het plaatsbezoek en bezorgt een gemotiveerd verslag.</p>
-          <a class="link" href="/contact/?rol=notaris">Dossier doorgeven</a>
+          <a class="link" href="/aanvraag/?rol=notaris">Dossier doorgeven</a>
         </article>
       </div>
     </div>
@@ -50,23 +46,24 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   </section>
 
   <section class="troeven container">
+    <Verslag />
     <div>
-      <h2>Een verslag dat bindend is bij een nalatenschap</h2>
+      <h2 data-in>Een verslag dat bindend is bij een nalatenschap</h2>
       <p class="lead">De Vlaamse Belastingdienst volgt de waarde, als het verslag bij uw aangifte zit en aan de wettelijke eisen voldoet.</p>
+      <dl>
+        <div data-in><dt>Meer dan 20 jaar in vastgoed</dt><dd>In Gent en de gemeenten errond.</dd></div>
+        <div data-in><dt>De prijzen staan online</dt><dd>U weet wat het kost voor u iets aanvraagt.</dd></div>
+        <div data-in><dt>U beslist wie het leest</dt><dd>Alleen de aanvrager krijgt het verslag.</dd></div>
+      </dl>
     </div>
-    <dl>
-      <div><dt>Meer dan 20 jaar in vastgoed</dt><dd>In Gent en de gemeenten errond.</dd></div>
-      <div><dt>De prijzen staan online</dt><dd>U weet wat het kost voor u iets aanvraagt.</dd></div>
-      <div><dt>U beslist wie het leest</dt><dd>Alleen de aanvrager krijgt het verslag.</dd></div>
-    </dl>
   </section>
 
   <section class="alain" id="alain">
     <div class="container">
       {/* Stockfoto als plaatshouder: vervangen door Alain voor livegang. */}
-      <div class="portret"><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" quality={75} /></div>
+      <div class="portret" data-in><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" quality={75} /></div>
       <div class="verhaal">
-        <h2>Alain Vandewalle</h2>
+        <h2 data-in>Alain Vandewalle</h2>
         <p class="lead">Beëdigd schatter-expert VLABEL. Hij bezoekt uw pand, zoekt vergelijkingspunten en legt in zijn verslag uit hoe hij tot de waarde komt.</p>
         <a class="link" href="/over-ons/">Meer over ons</a>
       </div>
@@ -74,41 +71,25 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   </section>
 
   <section class="werkwijze container" id="werkwijze">
-    <h2>Van aanvraag tot verslag</h2>
-    <ol>
-      <li>
-        <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="schets" d="M2 99V44L126 2l24 42v55" /></svg>
-        <h3>U vraagt aan</h3><p>U kiest het doel en geeft het adres. De richtprijs ziet u meteen.</p>
-      </li>
-      <li>
-        <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M2 99V44L126 2l24 42v55" /><path d="M22 99V62h24v37M70 80V58h22v22zM112 80V58h22v22z" /></svg>
-        <h3>Alain komt langs</h3><p>Eerst gaat hij na wat uw notaris of VLABEL vraagt. Daarna bezoekt hij het pand.</p>
-      </li>
-      <li>
-        <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="vol" d="M2 99V44L126 2l24 42v55z" /><text x="18" y="86">€</text></svg>
-        <h3>U krijgt het verslag</h3><p>Met de waarde, de vergelijkingspunten en de motivering.</p>
-      </li>
-    </ol>
+    <h2 data-in>Van aanvraag tot verslag</h2>
+    <Stappen />
   </section>
 
   <section class="faq container" id="vragen">
-    <div class="smal">
-      <h2>Vragen over schattingen</h2>
-      <Vragen vragen={vragen} />
+    <div class="links">
+      <h2 data-in>Vragen over schattingen</h2>
+      <div class="fotokader" data-in><div class="foto glijdt"><Picture src={rij} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Bakstenen rijwoningen in de avondzon" quality={70} /></div></div>
     </div>
+    <Vragen vragen={vragen} />
   </section>
 
-  <section class="slot donker">
+  <section class="slot donker" data-in>
     <div class="container">
       <h2>Welk pand mag Alain schatten?</h2>
-      <form id="start" action="/contact/">
-        <label for="start-adres">Adres van het pand</label>
-        <div class="regel">
-          <input id="start-adres" type="text" autocomplete="off">
-          <button class="knop" type="submit">Schatting aanvragen</button>
-        </div>
-        <p>Op de volgende pagina vult u uw gegevens aan. Alain bevestigt de prijs voor hij begint.</p>
-      </form>
+      <div>
+        <p class="lead">U vult één formulier in. Alain bevestigt de prijs voor hij begint.</p>
+        <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
+      </div>
     </div>
   </section>
 </Basis>
@@ -131,47 +112,49 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 
   .prijs { padding-block: var(--space-4xl); }
 
-  .troeven { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); padding-bottom: var(--space-4xl); }
-  .troeven h2 { max-width: 15ch; }
-  .troeven .lead { margin-top: var(--space-lg); max-width: 44ch; }
-  dl div { padding-block: var(--space-lg); border-top: 1px solid var(--lijn); }
-  dl div:first-child { padding-top: 0; border-top: 0; }
+  .troeven { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; padding-bottom: var(--space-4xl); }
+  .troeven .lead { margin-block: var(--space-lg) var(--space-xl); max-width: 44ch; }
+  dl div { padding-block: 20px; border-top: 1px solid var(--lijn); }
   dl div:last-child { padding-bottom: 0; }
-  dt { margin-bottom: 4px; font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.2 var(--font-titel); }
+  dt { font: 400 var(--text-title)/1.3 var(--font-titel); }
 
   .alain { background: var(--kalk-diep); }
-  .alain .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
-  .portret { position: relative; height: 720px; margin-top: var(--space-2xl); }
+  .alain .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+  .portret { order: 2; overflow: clip; position: relative; height: 720px; margin-top: var(--space-2xl); }
   .portret::before { content: ''; position: absolute; inset: 80px 0 0; background: var(--huys); clip-path: polygon(0 38%, 83% 0, 100% 24%, 100% 100%, 0 100%); }
   .portret :global(img) { position: absolute; left: 50%; bottom: 0; width: auto; height: 100%; max-width: none; transform: translateX(-42%); object-fit: contain; object-position: bottom; }
   .verhaal .lead { margin-block: var(--space-lg); }
 
   .werkwijze { padding-top: var(--space-4xl); }
-  .werkwijze ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-2xl); }
-  .werkwijze svg { display: block; width: 100%; height: 190px; padding-right: 26%; border-bottom: 3px solid var(--mahonie); overflow: visible; }
-  .werkwijze path { fill: none; stroke: var(--mahonie); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-width: 3px; }
-  .werkwijze .schets { stroke-dasharray: 7 7; }
-  .werkwijze .vol { fill: var(--mahonie); }
-  .werkwijze text { fill: var(--kalk); font: 300 46px var(--font-titel); }
-  .werkwijze h3 { margin-block: var(--space-lg) var(--space-xs); }
-  .werkwijze p { max-width: 32ch; padding-right: var(--space-lg); }
 
-  .faq { padding-block: var(--space-4xl); }
-  .smal { max-width: 860px; margin-inline: auto; }
-  .faq h2 { margin-bottom: var(--space-xl); }
+  .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; padding-block: var(--space-4xl); }
+  .links { position: sticky; top: calc(var(--kop) + var(--space-xl)); }
+  .faq .foto { height: 400px; margin-top: var(--space-lg); clip-path: polygon(0 25%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
 
-  .slot { background: var(--mahonie); color: var(--kalk); padding-block: var(--space-4xl) var(--space-2xl); }
+  .slot { --dak: clamp(56px, 11vw, 160px); background: var(--mahonie); color: var(--kalk); padding-block: calc(var(--dak) + var(--space-3xl)) var(--space-2xl); clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
+  .slot .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
   .slot h2 { font-size: var(--text-display); line-height: 1.02; max-width: 13ch; }
-  .slot form { max-width: 860px; margin-top: var(--space-2xl); }
-  .slot label { display: block; margin-bottom: var(--space-sm); font-size: var(--text-lead); }
-  .regel { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs); border-radius: 40px; background: var(--kalk); }
-  .regel:focus-within { outline: 3px solid var(--zonlicht); outline-offset: 3px; }
-  .regel input { flex: 1; min-width: 0; min-height: 60px; padding: 0 var(--space-lg); border: 0; background: none; color: var(--mahonie); font-size: var(--text-lead); }
-  .regel input:focus { outline: none; }
-  .regel .knop { flex: none; min-height: 60px; border-radius: 30px; }
-  .regel .knop::before { background: var(--mahonie); }
-  .regel .knop:hover { color: var(--zonlicht); }
-  .slot form p { margin-top: var(--space-md); color: var(--huys-licht); }
+  .slot .lead { margin-bottom: var(--space-lg); }
+
+  /* Beweging: elk blok op zijn eigen manier, één keer. */
+  :global(.beweegt) .hero .huis { animation: dak-op 1100ms var(--ease-out) both; }
+  @keyframes dak-op { from { clip-path: polygon(0 100%, 83% 88%, 100% 94%, 100% 100%, 0 100%); } }
+  :global(.beweegt) .huizen { overflow: clip; }
+  :global(.beweegt) .pand { transform: translateY(100%); transition: transform 1000ms var(--ease-out); }
+  :global(.beweegt) .notaris { transition-delay: 180ms; }
+  :global(.beweegt) .huizen.in .pand { transform: none; }
+  :global(.beweegt) dl div { opacity: 0; transform: translateX(32px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+  :global(.beweegt) dl div:nth-child(2) { transition-delay: 120ms; }
+  :global(.beweegt) dl div:nth-child(3) { transition-delay: 240ms; }
+  :global(.beweegt) dl div.in { opacity: 1; transform: none; }
+  :global(.beweegt) .portret::before { transform: translateY(100%); transition: transform 900ms var(--ease-out); }
+  :global(.beweegt) .portret :global(img) { transform: translate(-42%, 100%); transition: transform 1000ms var(--ease-out) 250ms; }
+  :global(.beweegt) .portret.in::before { transform: none; }
+  :global(.beweegt) .portret.in :global(img) { transform: translate(-42%, 0); }
+  :global(.beweegt) .faq .foto { clip-path: polygon(0 100%, 83% 92%, 100% 96%, 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
+  :global(.beweegt) .faq .in .foto { clip-path: polygon(0 25%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
+  :global(.beweegt) .slot { clip-path: polygon(0 var(--dak), 83% var(--dak), 100% var(--dak), 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
+  :global(.beweegt) .slot.in { clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
 
   @media (max-width: 860px) {
     .hero { height: auto; min-height: 0; max-height: none; }
@@ -187,26 +170,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     .alain { margin-top: var(--space-3xl); padding-top: var(--space-2xl); }
     .portret { order: 2; height: 104vw; margin: 0 calc(var(--gutter) * -1); }
     .portret::before { inset: 14vw 0 0; }
-    .werkwijze ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); }
-    .werkwijze li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-lg); }
-    .werkwijze svg { grid-row: span 2; width: 96px; height: auto; padding: 0; align-self: start; }
-    .werkwijze path { stroke-width: 2.500px; }
-    .werkwijze h3 { margin: 0 0 4px; }
-    .werkwijze p { padding: 0; }
-    .faq { padding-bottom: var(--space-3xl); }
-    .slot { padding-top: var(--space-3xl); }
-    .slot form { margin-top: var(--space-xl); }
-    .regel { flex-direction: column; align-items: stretch; gap: var(--space-sm); padding: 0; border-radius: 0; background: none; }
-    .regel:focus-within { outline: 0; }
-    .regel input { flex: none; border-radius: 30px; background: var(--kalk); }
-    .regel input:focus { outline: 3px solid var(--zonlicht); outline-offset: 3px; }
-    .regel .knop::before { background: var(--kalk); }
-    .regel .knop:hover { color: var(--mahonie); }
+    .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-bottom: var(--space-2xl); }
+    .links { position: static; }
+    .faq .foto { height: 62vw; }
+    .slot .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   }
 </style>
-<script>
-  // Het adres gaat mee via de browser, niet via de URL.
-  document.getElementById('start').addEventListener('submit', () => {
-    try { sessionStorage.setItem('adres', document.getElementById('start-adres').value.trim()); } catch {}
-  });
-</script>

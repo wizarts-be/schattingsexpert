@@ -1,0 +1,21 @@
+---
+// Voorlopige pagina, opgebouwd uit de blokken van de homepage.
+import Basis from '../layouts/Basis.astro';
+import Vragen from '../components/Vragen.astro';
+import { vragen, schema } from '../data/vragen.js';
+import { site } from '../data/site.js';
+---
+<Basis titel="Vragen over schattingen | Schattingsexpert" omschrijving="Antwoorden op vragen over vastgoedschattingen, nalatenschap, prijzen en het verslag." schema={schema}>
+  <section class="container pagina">
+    <div>
+      <h1>Vragen over schattingen</h1>
+      <p>Staat uw vraag er niet bij? Mail <a class="link" href={`mailto:${site.mail}`}>{site.mail}</a></p>
+    </div>
+    <Vragen vragen={vragen} />
+  </section>
+</Basis>
+<style>
+  .pagina { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; min-height: 60vh; padding-block: var(--space-3xl) var(--space-4xl); }
+  h1 { font-size: var(--text-section); line-height: 1.08; margin-bottom: var(--space-lg); }
+  @media (max-width: 860px) { .pagina { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+</style>
