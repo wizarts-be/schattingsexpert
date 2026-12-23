@@ -1,0 +1,106 @@
+---
+// Alle keuzes staan zichtbaar naast elkaar, de prijs staat er altijd onder. De keuze verandert ook de foto en het dak.
+import { Picture } from 'astro:assets';
+import { daken, schattingen, euro } from '../data/site.js';
+import nalatenschap from '../assets/foto/pand-nalatenschap.jpg';
+import echtscheiding from '../assets/foto/pand-echtscheiding.jpg';
+import verkoop from '../assets/foto/pand-verkoop.jpg';
+import appartement from '../assets/foto/pand-appartement.jpg';
+import bouwgrond from '../assets/foto/pand-bouwgrond.jpg';
+import handelspand from '../assets/foto/pand-handelspand.jpg';
+
+const keuzes = [
+  ['nalatenschap', 'Nalatenschap', nalatenschap],
+  ['echtscheiding', 'Echtscheiding', echtscheiding],
+  ['aankoop-verkoop', 'Aan- of verkoop', verkoop],
+  ['appartement', 'Appartement', appartement],
+  ['bouwgrond', 'Bouwgrond', bouwgrond],
+  ['handelspand', 'Handelspand', handelspand],
+].map(([id, kort, foto]) => ({ ...schattingen.find((s) => s.id === id), kort, foto }));
+const een = keuzes[0];
+---
+<div class="prijskeuze" data-daken={JSON.stringify(daken)}>
+  <div class="tekst">
+    <h2 data-in>Wat kost een schatting?</h2>
+    <fieldset>
+      <legend>Waarvoor hebt u een schatting nodig?</legend>
+      <div class="opties">
+        {keuzes.map((k, i) => (
+          <label>
+            <input type="radio" name="schatting" value={k.id} checked={i === 0} data-dak={k.dak} data-prijs={euro(k.prijs)} />
+            <span>{k.kort}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="uitkomst">
+      <p aria-live="polite"><span class="bedrag">{euro(een.prijs)}</span><span class="noot">Richtprijs, incl. 21% btw</span></p>
+      <a class="knop" href={`/aanvraag/?soort=${een.id}`}>Deze schatting aanvragen</a>
+    </div>
+    <p class="alle">Staat uw situatie er niet bij? <a class="link" href="/schattingen/">Bekijk alle {schattingen.length} schattingen</a></p>
+  </div>
+  <div class="beeldkader"><div class="beeld glijdt">
+    {keuzes.map((k, i) => (
+      <div class:list={['foto', { aan: i === 0 }]} data-id={k.id}>
+        <Picture src={k.foto} formats={['avif', 'webp']} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 680px" alt="" quality={70} />
+      </div>
+    ))}
+  </div></div>
+</div>
+<style>
+  .prijskeuze { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+  fieldset { margin: var(--space-lg) 0 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: var(--space-md); font-size: var(--text-lead); }
+  .opties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+  label { position: relative; display: flex; align-items: center; gap: var(--space-sm); min-height: 56px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--gedempt); border-radius: 4px; line-height: 1.25; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+  input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--mahonie); cursor: pointer; }
+  input:focus-visible { outline: none; }
+  label:has(:checked) { background: var(--zonlicht); border-color: var(--mahonie); font-weight: 500; }
+  label:has(:focus-visible) { outline: 3px solid var(--mahonie); outline-offset: 2px; }
+  @media (hover: hover) { label:hover { border-color: var(--mahonie); } }
+  .uitkomst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); }
+  .bedrag { display: block; font: 300 clamp(4rem, 6.4vw, 5.75rem)/0.95 var(--font-titel); letter-spacing: -0.035em; white-space: nowrap; }
+  .noot { display: block; margin-top: var(--space-xs); color: var(--gedempt); }
+  .alle { margin-top: var(--space-lg); }
+  .beeld { position: relative; height: 580px; clip-path: polygon(0 28%, 83% 0, 100% 27%, 100% 100%, 0 100%); }
+  .foto { position: absolute; inset: 0; opacity: 0; transition: opacity 380ms var(--ease-out); }
+  .foto.aan { opacity: 1; }
+  @media (max-width: 860px) {
+    .prijskeuze { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    label { padding-inline: var(--space-sm); gap: var(--space-xs); font-size: var(--text-sm); }
+    .beeld { height: 84vw; margin-inline: calc(var(--gutter) * -1); }
+  }
+  @media (max-width: 370px) { .opties { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  import { maakDak } from '../scripts/dak.js';
+  const el = document.querySelector('.prijskeuze');
+  const daken = JSON.parse(el.dataset.daken);
+  const gekozen = () => el.querySelector('input:checked');
+  const beeld = el.querySelector('.beeld');
+  const teken = (d) => {
+    const punten = d.map(([x, y]) => `${((x - 2) / 1.48).toFixed(2)}% ${Math.max(0, (y - 2) * 0.66).toFixed(2)}%`);
+    beeld.style.clipPath = `polygon(${punten.join(',')},100% 100%,0 100%)`;
+  };
+  const begin = daken[gekozen().dataset.dak];
+  // Het dak komt pas omhoog als de foto in beeld is.
+  const beweegt = document.documentElement.classList.contains('beweegt');
+  const plat = begin.map(([x]) => [x, 130]);
+  const naar = maakDak(teken, beweegt ? plat : begin);
+  let staat = !beweegt;
+  teken(beweegt ? plat : begin);
+  if (beweegt) new IntersectionObserver((l, o) => {
+    if (!l[0].isIntersecting) return;
+    o.disconnect(); staat = true;
+    naar(daken[gekozen().dataset.dak], 1000);
+  }, { rootMargin: '0px 0px -25% 0px' }).observe(el.querySelector('.beeldkader'));
+  const kies = () => {
+    const o = gekozen();
+    el.querySelector('.bedrag').textContent = o.dataset.prijs;
+    el.querySelector('.knop').href = `/aanvraag/?soort=${o.value}`;
+    el.querySelectorAll('.foto').forEach((f) => f.classList.toggle('aan', f.dataset.id === o.value));
+    if (staat) naar(daken[o.dataset.dak]);
+  };
+  el.addEventListener('change', kies);
+  addEventListener('pageshow', kies);
+</script>
