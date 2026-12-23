@@ -1,6 +1,6 @@
 ---
 const links = [['/schattingen/', 'Schattingen en prijzen'], ['/werkwijze/', 'Werkwijze'], ['/over-ons/', 'Over ons'], ['/vragen/', 'Vragen']];
-const pad = Astro.url.pathname;
+const pad = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '');
 ---
 <header class="kop">
   <div class="container rij">
