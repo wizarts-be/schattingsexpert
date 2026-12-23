@@ -1,8 +1,8 @@
-// Laat de daklijn van een polygoon overgaan in een andere dakvorm.
+// Laat een daklijn overgaan in een andere dakvorm. `vorm` is een polygoon of een functie die de punten tekent.
 const rustig = matchMedia('(prefers-reduced-motion: reduce)');
 export function maakDak(vorm, start) {
   let nu = start, raf = 0;
-  const teken = (d) => vorm.setAttribute('points', [...d, [150, 98], [2, 98]].map((p) => p.join(',')).join(' '));
+  const teken = typeof vorm === 'function' ? vorm : (d) => vorm.setAttribute('points', [...d, [150, 98], [2, 98]].map((p) => p.join(',')).join(' '));
   return (doel) => {
     cancelAnimationFrame(raf);
     if (rustig.matches) { nu = doel; return teken(doel); }
