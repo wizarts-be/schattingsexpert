@@ -1,0 +1,18 @@
+<section class="slot" data-in>
+  <div class="container">
+    <h2>Welk pand mag Alain schatten?</h2>
+    <div>
+      <p class="lead">U vult één formulier in. Alain bevestigt de prijs voor hij begint.</p>
+      <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
+    </div>
+  </div>
+</section>
+<style>
+  .slot { --dak: clamp(56px, 11vw, 160px); background: var(--huys-licht); padding-block: calc(var(--dak) + var(--space-2xl)) var(--space-3xl); clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
+  .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+  h2 { font-size: var(--text-display); line-height: 1.02; max-width: 13ch; }
+  .lead { margin-bottom: var(--space-lg); }
+  :global(.beweegt) .slot { clip-path: polygon(0 var(--dak), 83% var(--dak), 100% var(--dak), 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
+  :global(.beweegt) .slot.in { clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
+  @media (max-width: 860px) { .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .slot { padding-bottom: var(--space-2xl); } }
+</style>

@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
 import Kop from '../components/Kop.astro';
+import Slot from '../components/Slot.astro';
 import Voet from '../components/Voet.astro';
 import { site } from '../data/site.js';
-const { titel, omschrijving, schema } = Astro.props;
+const { titel, omschrijving, schema, slot = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const data = [{
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.naam, url: Astro.site.href, email: site.mail,
@@ -34,7 +35,7 @@ const data = [{
 <body>
   <a class="sla-over" href="#inhoud">Naar de inhoud</a>
   <Kop />
-  <main id="inhoud"><slot /></main>
+  <main id="inhoud"><slot />{slot && <Slot />}</main>
   <Voet />
   <script is:inline>
     // Blokken met data-in krijgen de klasse "in" zodra ze in beeld komen. Zonder script of bij minder beweging staat alles er gewoon.

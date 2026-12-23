@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Basis from '../layouts/Basis.astro';
 import { vragen, schema } from '../data/vragen.js';
-import rij from '../assets/foto/rijwoningen.jpg';
+import kamer from '../assets/foto/kamer.jpg';
 import Stappen from '../components/Stappen.astro';
 import Verslag from '../components/Verslag.astro';
 import PrijsKeuze from '../components/PrijsKeuze.astro';
@@ -78,19 +78,9 @@ import gent from '../assets/foto/gent-reep.jpg';
   <section class="faq container" id="vragen">
     <div class="links">
       <h2 data-in>Vragen over schattingen</h2>
-      <div class="fotokader" data-in><div class="foto glijdt"><Picture src={rij} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Bakstenen rijwoningen in de avondzon" quality={70} /></div></div>
+      <div class="fotokader" data-in><div class="foto glijdt"><Picture src={kamer} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Zonlicht op de houten vloer van een lege kamer" quality={70} /></div></div>
     </div>
     <Vragen vragen={vragen} />
-  </section>
-
-  <section class="slot donker" data-in>
-    <div class="container">
-      <h2>Welk pand mag Alain schatten?</h2>
-      <div>
-        <p class="lead">U vult één formulier in. Alain bevestigt de prijs voor hij begint.</p>
-        <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
-      </div>
-    </div>
   </section>
 </Basis>
 <style>
@@ -131,10 +121,6 @@ import gent from '../assets/foto/gent-reep.jpg';
   .links { position: sticky; top: calc(var(--kop) + var(--space-xl)); }
   .faq .foto { height: 400px; margin-top: var(--space-lg); clip-path: polygon(0 25%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
 
-  .slot { --dak: clamp(56px, 11vw, 160px); background: var(--mahonie); color: var(--kalk); padding-block: calc(var(--dak) + var(--space-3xl)) var(--space-2xl); clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
-  .slot .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
-  .slot h2 { font-size: var(--text-display); line-height: 1.02; max-width: 13ch; }
-  .slot .lead { margin-bottom: var(--space-lg); }
 
   /* Beweging: elk blok op zijn eigen manier, één keer. */
   :global(.beweegt) .hero .huis { animation: dak-op 1100ms var(--ease-out) both; }
@@ -153,8 +139,6 @@ import gent from '../assets/foto/gent-reep.jpg';
   :global(.beweegt) .portret.in :global(img) { transform: translate(-42%, 0); }
   :global(.beweegt) .faq .foto { clip-path: polygon(0 100%, 83% 92%, 100% 96%, 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
   :global(.beweegt) .faq .in .foto { clip-path: polygon(0 25%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
-  :global(.beweegt) .slot { clip-path: polygon(0 var(--dak), 83% var(--dak), 100% var(--dak), 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
-  :global(.beweegt) .slot.in { clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
 
   @media (max-width: 860px) {
     .hero { height: auto; min-height: 0; max-height: none; }
@@ -173,6 +157,5 @@ import gent from '../assets/foto/gent-reep.jpg';
     .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-bottom: var(--space-2xl); }
     .links { position: static; }
     .faq .foto { height: 62vw; }
-    .slot .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   }
 </style>
