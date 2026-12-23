@@ -27,6 +27,11 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
     <Prijslijst items={schattingen} metTekst />
   </section>
 
+  <section class="faq container">
+    <h2>Als uw situatie afwijkt</h2>
+    <Vragen vragen={vragen} />
+  </section>
+
   <section class="verschil">
     <div class="container">
       <h2>Beknopt advies of uitgebreid verslag?</h2>
@@ -53,26 +58,16 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
           <li>Het verslag is goed gemotiveerd en volgt de wettelijke vormvereisten.</li>
           <li>U voegt het toe wanneer u de aangifte indient. Later kan niet.</li>
         </ul>
-        <a class="link" href="https://www.vlaanderen.be/informatie-voor-erkende-schatters-experten">Lees de voorwaarden op vlaanderen.be</a>
+        <a class="knop" href="/?soort=nalatenschap#aanvraag">Nalatenschap laten schatten</a>
+        <a class="link bronlink" href="https://www.vlaanderen.be/informatie-voor-erkende-schatters-experten">Lees de voorwaarden op vlaanderen.be</a>
       </div>
     </div>
   </section>
 
-  <section class="faq container">
-    <h2>Twijfelt u nog?</h2>
-    <Vragen vragen={vragen} />
-  </section>
-
-  <section class="slot donker">
-    <div class="container">
-      <h2>Vraag uw schatting aan. Alain bevestigt eerst de prijs.</h2>
-      <a class="knop" href="/#aanvraag">Schatting aanvragen</a>
-    </div>
-  </section>
 </Basis>
 <style>
   .opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; padding-block: var(--space-2xl); }
-  .overzicht { padding-bottom: var(--space-4xl); }
+  .overzicht { padding-bottom: var(--space-3xl); }
   .filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xl); }
   .filters button { min-height: 46px; padding: 0 20px; border: 1px solid var(--mahonie); border-radius: 23px; background: none; cursor: pointer; transition: background-color 140ms var(--ease-out); }
   .filters button:hover { background: var(--zonlicht); }
@@ -90,13 +85,11 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
   .vlabel .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; }
   .foto { height: 640px; margin-top: var(--space-2xl); margin-left: calc(var(--gutter) * -1); clip-path: polygon(0 40%, 83% 0, 100% 22%, 100% 100%, 0 100%); }
   .vlabel .container > div:last-child { padding-block: var(--space-3xl); }
+  .bronlink { display: block; width: fit-content; margin-top: var(--space-md); }
   .vlabel .lead { margin-block: var(--space-lg); }
   .vlabel ul { display: grid; gap: var(--space-md); margin-bottom: var(--space-lg); padding-left: 1.2em; list-style: disc; }
 
-  .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); padding-block: var(--space-4xl); align-items: start; }
-  .slot { background: var(--mahonie); color: var(--kalk); padding-top: var(--space-3xl); }
-  .slot .container { display: flex; justify-content: space-between; align-items: end; gap: var(--space-2xl); flex-wrap: wrap; }
-  .slot h2 { max-width: 18ch; }
+  .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); padding-bottom: var(--space-4xl); align-items: start; }
 
   @media (max-width: 860px) {
     .opening, .vlabel .container, .faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
@@ -106,7 +99,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
     .filters button { flex: none; }
     .foto { height: 80vw; margin: var(--space-xl) calc(var(--gutter) * -1) 0; }
     .vlabel .container > div:last-child { padding-block: var(--space-lg) var(--space-2xl); }
-    .faq { padding-block: var(--space-3xl); }
+    .faq { padding-bottom: var(--space-3xl); }
     thead td, tbody th { width: auto; }
     table, thead, tbody { display: block; }
     tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); padding-block: var(--space-md); }
@@ -122,6 +115,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
     knoppen.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.filter === id)));
     rijen.forEach((r) => { r.hidden = id !== 'alle' && !r.dataset.groep.split(' ').includes(id); });
     document.getElementById('aantal').textContent = `${rijen.filter((r) => !r.hidden).length} schattingen getoond`;
+    document.querySelector('.prijzen').dispatchEvent(new Event('gefilterd'));
   };
   knoppen.forEach((k) => k.addEventListener('click', () => filter(k.dataset.filter)));
 </script>

@@ -70,14 +70,14 @@ const punten = (d) => [...daken[d], [150, 98], [2, 98]].map((p) => p.join(',')).
       };
       raf = requestAnimationFrame(stap);
     };
-    const kies = (e) => {
-      const a = e.target.closest('[data-dak]');
+    const kies = (a) => {
       if (!a || wat.textContent === a.dataset.naam) return;
       bedrag.textContent = a.dataset.prijs;
       wat.textContent = a.dataset.naam;
       naar(daken[a.dataset.dak]);
     };
-    el.addEventListener('pointerover', kies);
-    el.addEventListener('focusin', kies);
+    el.addEventListener('pointerover', (e) => kies(e.target.closest('[data-dak]')));
+    el.addEventListener('focusin', (e) => kies(e.target.closest('[data-dak]')));
+    el.addEventListener('gefilterd', () => kies(el.querySelector('li:not([hidden]) [data-dak]')));
   });
 </script>

@@ -7,7 +7,7 @@ const { titel, omschrijving, schema } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const data = [{
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.naam, url: Astro.site.href, email: site.mail,
-  description: 'Onafhankelijke vastgoedschattingen in Gent en omgeving, voor particulieren en notarissen.',
+  description: 'Vastgoedschattingen in Gent en omgeving, voor particulieren en notarissen.',
   areaServed: { '@type': 'City', name: 'Gent' }, founder: { '@type': 'Person', name: 'Alain Vandewalle', jobTitle: 'Beëdigd schatter-expert' },
 }, ...(schema ? [schema] : [])];
 ---

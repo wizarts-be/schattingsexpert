@@ -37,6 +37,10 @@ import { schattingen, euro, site } from '../data/site.js';
         <input id="mail" name="E-mail" type="email" autocomplete="email" required data-fout="Vul een geldig e-mailadres in, zoals naam@voorbeeld.be.">
       </div>
       <div class="veld breed">
+        <label for="tel">Telefoon, om het plaatsbezoek af te spreken (niet verplicht)</label>
+        <input id="tel" name="Telefoon" type="tel" autocomplete="tel">
+      </div>
+      <div class="veld breed">
         <label for="extra">Wat moet Alain nog weten? (niet verplicht)</label>
         <textarea id="extra" name="Toelichting" rows="3" aria-describedby="extra-hulp"></textarea>
         <small id="extra-hulp">Bij een nalatenschap helpt de datum van overlijden: zo weet Alain wanneer de aangifte binnen moet zijn.</small>
@@ -83,9 +87,12 @@ import { schattingen, euro, site } from '../data/site.js';
 <script>
   const form = document.getElementById('formulier');
   const soort = document.getElementById('soort');
+  const typeVeld = document.getElementById('type');
+  let autoType = false; // enkel terugzetten als de bezoeker het type niet zelf koos
+  typeVeld.addEventListener('change', () => { autoType = false; });
   const toonPrijs = () => {
     const type = soort.selectedOptions[0].dataset.type;
-    if (type) document.getElementById('type').value = type;
+    if (type) { typeVeld.value = type; autoType = true; } else if (autoType) { typeVeld.value = 'Woning'; autoType = false; }
     const p = soort.selectedOptions[0].dataset.prijs;
     document.getElementById('prijs-bedrag').textContent = p;
     document.getElementById('prijs-uitleg').textContent = p.startsWith('€') ? 'Richtprijs, incl. 21% btw' : 'U krijgt eerst een offerte';
