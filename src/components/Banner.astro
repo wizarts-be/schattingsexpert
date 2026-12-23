@@ -23,6 +23,6 @@ const { titel, foto, alt = '', plek = '50% 50%' } = Astro.props;
   @media (max-width: 860px) {
     .banner { grid-template-columns: minmax(0, 1fr); }
     .tekst { padding: var(--space-xl) var(--gutter) 0; }
-    .foto { height: 58vw; margin-top: calc(var(--space-lg) * -1); }
+    .foto { height: 58vw; margin-top: var(--space-xs); }
   }
 </style>

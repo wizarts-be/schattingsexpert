@@ -17,7 +17,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
 ---
 <Basis titel="Schattingen en prijzen in Gent | Schattingsexpert" omschrijving="Alle vastgoedschattingen met hun prijs, incl. btw: nalatenschap, echtscheiding, schenking, appartement, bouwgrond en bedrijfsvastgoed in en rond Gent." schema={schema}>
   <Banner titel="Schattingen en prijzen" foto={gent} alt="Herenhuizen langs het water in Gent" plek="30% 60%">
-    <p>Kies waarvoor u een schatting nodig hebt. Alle prijzen zijn richtprijzen, incl. 21% btw.</p>
+    <p>Alle prijzen zijn richtprijzen, incl. 21% btw.</p>
+    <nav class="naar" aria-label="Naar de prijzen voor">
+      <a class="link" href="#familie">Nalatenschap of scheiding</a>
+      <a class="link" href="#woning">Woning of grond</a>
+      <a class="link" href="#zaak">Handelspand</a>
+    </nav>
   </Banner>
 
   <Prijsgroepen />
@@ -49,6 +54,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
   </section>
 </Basis>
 <style>
+  .naar { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); }
   .noot { max-width: none; margin-top: var(--space-xl); }
   .noot .link { display: inline; padding-block: 0 3px; background-position: 0 100%; }
 
