@@ -1,0 +1,78 @@
+---
+// Eén groot huis met de prijs erin. De kleine huisjes eronder kiezen de schatting.
+import { daken, schattingen, euro } from '../data/site.js';
+const keuzes = [['nalatenschap', 'Nalatenschap'], ['echtscheiding', 'Echtscheiding'], ['appartement', 'Appartement'], ['bouwgrond', 'Bouwgrond'], ['handelspand', 'Handelspand'], ['industrieel', 'Industrie']]
+  .map(([id, kort]) => ({ ...schattingen.find((s) => s.id === id), kort }));
+const een = keuzes[0];
+const punten = (d) => [...daken[d], [150, 98], [2, 98]].map((p) => p.join(',')).join(' ');
+---
+<div class="prijshuis" data-daken={JSON.stringify(daken)}>
+  <div class="groot">
+    <svg viewBox="2 2 148 96" preserveAspectRatio="none" aria-hidden="true"><polygon points={punten(een.dak)} /></svg>
+    <div class="inhoud">
+      <p class="bedrag" data-veld="prijs">{euro(een.prijs)}</p>
+      <div class="uitleg">
+        <h3 data-veld="naam">{een.naam}</h3>
+        <p data-veld="tekst">{een.tekst}</p>
+        <a class="knop" href={`/contact/?soort=${een.id}`}>Deze schatting aanvragen</a>
+      </div>
+    </div>
+  </div>
+  <div class="keuzes" role="group" aria-label="Kies een schatting">
+    {keuzes.map((k, i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-id={k.id} data-dak={k.dak} data-naam={k.naam} data-tekst={k.tekst} data-prijs={euro(k.prijs)}>
+        <svg viewBox="0 0 152 100" aria-hidden="true"><polygon points={punten(k.dak)} /></svg>
+        <span>{k.kort}</span>
+      </button>
+    ))}
+  </div>
+  <p class="vh" role="status"></p>
+</div>
+<style>
+  .prijshuis { display: grid; gap: var(--space-xl); }
+  .groot { position: relative; height: 520px; }
+  svg { display: block; overflow: visible; }
+  polygon { stroke: var(--mahonie); stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+  .groot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .groot polygon { fill: none; stroke-width: 5px; }
+  .inhoud { position: absolute; inset: auto 5% 9% 4.500%; display: flex; justify-content: space-between; align-items: end; gap: var(--space-xl); }
+  .bedrag { font: 300 clamp(6rem, 13.5vw, 12.5rem)/0.82 var(--font-titel); letter-spacing: -0.045em; white-space: nowrap; }
+  .uitleg { flex: 0 1 360px; }
+  .uitleg p { margin-block: var(--space-xs) var(--space-lg); min-height: 3.2em; }
+  .keuzes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg); }
+  button { display: grid; justify-items: start; gap: var(--space-sm); padding: var(--space-xs) 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  button svg { width: 84px; }
+  button polygon { fill: transparent; stroke-width: 2.500px; transition: fill 160ms var(--ease-out); }
+  button span { padding-bottom: 5px; background: linear-gradient(var(--zonlicht), var(--zonlicht)) 0 100% / 0 3px no-repeat; transition: background-size 220ms var(--ease-out); }
+  button[aria-pressed='true'] polygon { fill: var(--zonlicht); }
+  button[aria-pressed='true'] span { font-weight: 500; background-size: 100% 3px; }
+  @media (hover: hover) { button:hover polygon { fill: var(--zonlicht); } }
+  @media (max-width: 860px) {
+    .prijshuis { gap: var(--space-lg); }
+    .keuzes { order: -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+    button { font-size: var(--text-sm); }
+    button svg { width: 64px; }
+    .groot { height: 610px; }
+    .groot polygon { stroke-width: 4px; }
+    .inhoud { inset: auto 7% 7%; flex-direction: column; align-items: start; gap: var(--space-lg); }
+    .bedrag { font-size: clamp(4rem, 21vw, 8rem); }
+    .uitleg { flex: none; }
+  }
+</style>
+<script>
+  import { maakDak } from '../scripts/dak.js';
+  const el = document.querySelector('.prijshuis');
+  const daken = JSON.parse(el.dataset.daken);
+  const knoppen = [...el.querySelectorAll('.keuzes button')];
+  const naar = maakDak(el.querySelector('.groot polygon'), daken[knoppen[0].dataset.dak]);
+  const kies = (k) => {
+    knoppen.forEach((b) => b.setAttribute('aria-pressed', String(b === k)));
+    el.querySelectorAll('[data-veld]').forEach((v) => { v.textContent = k.dataset[v.dataset.veld]; });
+    el.querySelector('.knop').href = `/contact/?soort=${k.dataset.id}`;
+    naar(daken[k.dataset.dak]);
+  };
+  knoppen.forEach((k) => {
+    k.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') kies(k); });
+    k.addEventListener('click', () => { kies(k); el.querySelector('[role=status]').textContent = `${k.dataset.naam}: ${k.dataset.prijs}`; });
+  });
+</script>

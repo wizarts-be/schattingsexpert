@@ -1,10 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
 import Basis from '../layouts/Basis.astro';
-import Prijslijst from '../components/Prijslijst.astro';
+import PrijsHuis from '../components/PrijsHuis.astro';
 import Vragen from '../components/Vragen.astro';
-import Aanvraag from '../components/Aanvraag.astro';
 import { schattingen } from '../data/site.js';
+import gang from '../assets/foto/gang.jpg';
+import portret from '../assets/foto/tijdelijk-portret.png';
 import gent from '../assets/foto/gent-reep.jpg';
 
 const vragen = [
@@ -21,64 +22,78 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="tekst">
       <h1>Vastgoedschatting<br>in Gent</h1>
       <p class="lead">Een onderbouwde waarde voor uw nalatenschap, verdeling of verkoop.</p>
-      <a class="knop" href="#aanvraag">Schatting aanvragen</a>
+      <a class="knop" href="/contact/">Schatting aanvragen</a>
     </div>
     <div class="huis">
       <Picture src={gent} formats={['avif', 'webp']} widths={[640, 1000, 1400, 2000, 2800]} sizes="(max-width: 1440px) 92vw, 1312px" alt="Rij herenhuizen langs het water in Gent, met de Sint-Baafskathedraal erachter" loading="eager" fetchpriority="high" quality={70} />
     </div>
   </section>
 
-  <section class="straat donker">
+  <section class="straat">
     <div class="container">
       <h2>Voor wie is de schatting?</h2>
       <div class="huizen">
-        <article class="pand particulier">
+        <article class="pand particulier donker">
           <h3>U hebt een woning geërfd</h3>
           <p>De waarde moet in de aangifte van nalatenschap, binnen vier maanden na het overlijden. Alain schat ze volgens de regels van de Vlaamse Belastingdienst.</p>
-          <a class="link" href="/?soort=nalatenschap#aanvraag">Nalatenschap laten schatten</a>
+          <a class="knop" href="/contact/?soort=nalatenschap">Nalatenschap laten schatten</a>
         </article>
         <article class="pand notaris">
           <h3>U bent notaris</h3>
           <p>U geeft het dossier door, Alain regelt het plaatsbezoek en bezorgt een gemotiveerd verslag.</p>
-          <a class="link" href="/?rol=notaris#aanvraag">Dossier doorgeven</a>
+          <a class="link" href="/contact/?rol=notaris">Dossier doorgeven</a>
         </article>
       </div>
     </div>
   </section>
 
   <section class="prijs container" id="prijzen">
-    <div class="koptekst">
-      <h2>Wat kost een schatting?</h2>
-      <p>Richtprijzen, incl. 21% btw. Kies een schatting om ze aan te vragen.</p>
-    </div>
-    <Prijslijst items={schattingen.filter((s) => s.top)} />
-    <a class="link alle" href="/schattingen/">Alle {schattingen.length} schattingen en prijzen</a>
+    <h2>Wat kost een schatting?</h2>
+    <PrijsHuis />
+    <p class="onder">Richtprijzen, incl. 21% btw. <a class="link" href="/schattingen/">Bekijk alle {schattingen.length} schattingen</a></p>
   </section>
 
-  <section class="alain container" id="alain">
-    <div class="portret"><p>Hier komt de foto van Alain</p></div>
-    <div class="verhaal">
-      <h2>Alain Vandewalle, beëdigd <span class="heel">schatter-expert</span> VLABEL</h2>
-      <p class="lead">Bij een nalatenschap is zijn verslag bindend voor de Vlaamse Belastingdienst, als het bij de aangifte zit en aan de wettelijke eisen voldoet.</p>
+  <section class="troeven container">
+    <div class="gang"><Picture src={gang} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 520px" alt="Zonlicht op de cementtegels van een oude gang" quality={70} /></div>
+    <div>
+      <h2>Een verslag dat bindend is bij een nalatenschap</h2>
+      <p class="lead">De Vlaamse Belastingdienst volgt de waarde, als het verslag bij uw aangifte zit en aan de wettelijke eisen voldoet.</p>
       <dl>
-        <div><dt>Meer dan 20 jaar in vastgoed</dt><dd>Met Gent en de gemeenten errond als vast werkgebied.</dd></div>
-        <div><dt>De prijzen staan online</dt><dd>Van €&nbsp;225 voor een huurwaarde tot €&nbsp;895 voor een industrieel pand.</dd></div>
-        <div><dt>U beslist wie het verslag krijgt</dt><dd>Alain bezorgt het alleen aan wie het aanvraagt.</dd></div>
+        <div><dt>Meer dan 20 jaar in vastgoed</dt><dd>In Gent en de gemeenten errond.</dd></div>
+        <div><dt>De prijzen staan online</dt><dd>U weet wat het kost voor u iets aanvraagt.</dd></div>
+        <div><dt>U beslist wie het leest</dt><dd>Alleen de aanvrager krijgt het verslag.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="werkwijze" id="werkwijze">
+  <section class="alain" id="alain">
     <div class="container">
-      <div>
-        <h2>Van aanvraag tot verslag</h2>
-        <ol>
-          <li><h3>U vraagt aan</h3><p>U kiest het doel, het type vastgoed en het adres. De richtprijs ziet u meteen.</p></li>
-          <li><h3>Alain komt langs</h3><p>Hij gaat eerst na wat uw notaris of VLABEL vraagt. Daarna bezoekt hij het pand.</p></li>
-          <li><h3>U krijgt het verslag</h3><p>Met de waarde, de vergelijkingspunten en de motivering.</p></li>
-        </ol>
+      {/* Stockfoto als plaatshouder: vervangen door Alain voor livegang. */}
+      <div class="portret"><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" quality={75} /></div>
+      <div class="verhaal">
+        <h2>Alain Vandewalle</h2>
+        <p class="lead">Beëdigd schatter-expert VLABEL. Hij bezoekt uw pand, zoekt vergelijkingspunten en legt in zijn verslag uit hoe hij tot de waarde komt.</p>
+        <a class="link" href="/over-ons/">Meer over ons</a>
       </div>
     </div>
+  </section>
+
+  <section class="werkwijze container" id="werkwijze">
+    <h2>Van aanvraag tot verslag</h2>
+    <ol>
+      <li>
+        <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="schets" d="M2 99V44L126 2l24 42v55" /></svg>
+        <h3>U vraagt aan</h3><p>U kiest het doel en geeft het adres. De richtprijs ziet u meteen.</p>
+      </li>
+      <li>
+        <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M2 99V44L126 2l24 42v55" /><path d="M22 99V62h24v37M70 80V58h22v22zM112 80V58h22v22z" /></svg>
+        <h3>Alain komt langs</h3><p>Eerst gaat hij na wat uw notaris of VLABEL vraagt. Daarna bezoekt hij het pand.</p>
+      </li>
+      <li>
+        <svg viewBox="2 0 150 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="vol" d="M2 99V44L126 2l24 42v55z" /><text x="18" y="86">€</text></svg>
+        <h3>U krijgt het verslag</h3><p>Met de waarde, de vergelijkingspunten en de motivering.</p>
+      </li>
+    </ol>
   </section>
 
   <section class="faq container" id="vragen">
@@ -88,7 +103,19 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     </div>
   </section>
 
-  <Aanvraag />
+  <section class="slot donker">
+    <div class="container">
+      <h2>Welk pand mag Alain schatten?</h2>
+      <form id="start" action="/contact/">
+        <label for="start-adres">Adres van het pand</label>
+        <div class="regel">
+          <input id="start-adres" type="text" autocomplete="off">
+          <button class="knop" type="submit">Schatting aanvragen</button>
+        </div>
+        <p>Op de volgende pagina vult u uw gegevens aan. Alain bevestigt de prijs voor hij begint.</p>
+      </form>
+    </div>
+  </section>
 </Basis>
 <style>
   .hero { position: relative; height: calc(100svh - var(--kop)); min-height: 600px; max-height: 860px; }
@@ -97,42 +124,60 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   .hero .huis { position: absolute; inset: var(--space-md) var(--gutter) 0; clip-path: polygon(0 74%, 83% 0, 100% 34%, 100% 100%, 0 100%); }
   .hero .huis :global(img) { position: absolute; inset: 0; object-position: 50% 100%; }
 
-  .straat { background: var(--mahonie); color: var(--kalk); padding-top: var(--space-3xl); }
+  .straat { background: var(--kalk-diep); padding-top: var(--space-3xl); }
   .straat h2 { max-width: 12ch; }
   .huizen { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; margin-top: calc(var(--space-lg) * -1); }
-  .pand { color: var(--mahonie); display: grid; align-content: end; justify-items: start; gap: var(--space-md); padding: 0 var(--space-2xl) var(--space-2xl); }
+  .pand { display: grid; align-content: end; justify-items: start; gap: var(--space-md); padding: 0 var(--space-2xl) var(--space-2xl); }
   .pand h3 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; }
   .pand p { max-width: 44ch; }
-  .pand :focus-visible { outline-color: var(--mahonie); }
-  .particulier { background: var(--huys); min-height: 540px; clip-path: polygon(0 210px, 83% 0, 100% 110px, 100% 100%, 0 100%); }
-  .notaris { background: var(--kalk); min-height: 430px; padding-inline: var(--space-xl); clip-path: polygon(0 70px, 25% 0, 50% 70px, 75% 0, 100% 70px, 100% 100%, 0 100%); }
+  .particulier { background: var(--mahonie); color: var(--kalk); min-height: 560px; clip-path: polygon(0 210px, 83% 0, 100% 110px, 100% 100%, 0 100%); }
+  .particulier .knop { margin-top: var(--space-xs); }
+  .notaris { background: var(--huys-licht); min-height: 440px; padding-inline: var(--space-xl); clip-path: polygon(0 70px, 25% 0, 50% 70px, 75% 0, 100% 70px, 100% 100%, 0 100%); }
 
   .prijs { padding-block: var(--space-4xl); }
-  .koptekst { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: end; margin-bottom: var(--space-xl); }
-  .alle { margin-left: calc((100% - var(--space-3xl)) * 5 / 11 + var(--space-3xl)); margin-top: var(--space-lg); }
+  .prijs h2 { margin-bottom: var(--space-xl); }
+  .onder { margin-top: var(--space-xl); max-width: none; }
+  .onder .link { margin-left: var(--space-sm); }
 
-  .alain { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: end; }
-  .portret { align-self: end; display: grid; place-content: center; height: 760px; background: var(--huys-licht); clip-path: polygon(0 24%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
-  .verhaal { padding-bottom: var(--space-3xl); }
-  .verhaal .lead { margin-block: var(--space-lg) var(--space-xl); }
-  .heel { white-space: nowrap; }
-  dl { display: grid; gap: var(--space-lg); }
-  dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-lg); }
-  dt { font: 400 var(--text-title)/1.2 var(--font-titel); }
+  .troeven { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; padding-bottom: var(--space-4xl); }
+  .gang { height: 620px; }
+  .troeven .lead { margin-block: var(--space-lg) var(--space-2xl); }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+  dt { margin-bottom: var(--space-xs); font: 400 var(--text-title)/1.2 var(--font-titel); }
 
-  .werkwijze { background: var(--huys); padding-block: var(--space-3xl); }
-  .werkwijze h2 { max-width: 12ch; }
-  /* De stappen klimmen mee met de daklijn. */
-  .werkwijze ol { counter-reset: stap; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); margin-top: -40px; }
-  .werkwijze li { counter-increment: stap; display: grid; align-content: start; gap: var(--space-sm); padding-top: 220px; }
-  .werkwijze li:nth-child(2) { padding-top: 110px; }
-  .werkwijze li:nth-child(3) { padding-top: 0; }
-  .werkwijze li::before { content: counter(stap); font: 300 clamp(4.5rem, 8vw, 7.5rem)/0.85 var(--font-titel); }
-  .werkwijze p { max-width: 34ch; }
+  .alain { background: var(--kalk-diep); }
+  .alain .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+  .portret { position: relative; height: 720px; margin-top: var(--space-2xl); }
+  .portret::before { content: ''; position: absolute; inset: 80px 0 0; background: var(--huys); clip-path: polygon(0 38%, 83% 0, 100% 24%, 100% 100%, 0 100%); }
+  .portret :global(img) { position: absolute; left: 50%; bottom: 0; width: auto; height: 100%; max-width: none; transform: translateX(-42%); object-fit: contain; object-position: bottom; }
+  .verhaal .lead { margin-block: var(--space-lg); }
+
+  .werkwijze { padding-top: var(--space-4xl); }
+  .werkwijze ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-2xl); }
+  .werkwijze svg { display: block; width: 100%; height: 190px; padding-right: 26%; border-bottom: 3px solid var(--mahonie); overflow: visible; }
+  .werkwijze path { fill: none; stroke: var(--mahonie); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-width: 3px; }
+  .werkwijze .schets { stroke-dasharray: 7 7; }
+  .werkwijze .vol { fill: var(--mahonie); }
+  .werkwijze text { fill: var(--kalk); font: 300 46px var(--font-titel); }
+  .werkwijze h3 { margin-block: var(--space-lg) var(--space-xs); }
+  .werkwijze p { max-width: 32ch; padding-right: var(--space-lg); }
 
   .faq { padding-block: var(--space-4xl); }
   .smal { max-width: 860px; margin-inline: auto; }
   .faq h2 { margin-bottom: var(--space-xl); }
+
+  .slot { background: var(--mahonie); color: var(--kalk); padding-block: var(--space-4xl) var(--space-2xl); }
+  .slot h2 { font-size: var(--text-display); line-height: 1.02; max-width: 13ch; }
+  .slot form { max-width: 860px; margin-top: var(--space-2xl); }
+  .slot label { display: block; margin-bottom: var(--space-sm); font-size: var(--text-lead); }
+  .regel { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs); border-radius: 40px; background: var(--kalk); }
+  .regel:focus-within { outline: 3px solid var(--zonlicht); outline-offset: 3px; }
+  .regel input { flex: 1; min-width: 0; min-height: 60px; padding: 0 var(--space-lg); border: 0; background: none; color: var(--mahonie); font-size: var(--text-lead); }
+  .regel input:focus { outline: none; }
+  .regel .knop { flex: none; min-height: 60px; border-radius: 30px; }
+  .regel .knop::before { background: var(--mahonie); }
+  .regel .knop:hover { color: var(--zonlicht); }
+  .slot form p { margin-top: var(--space-md); color: var(--huys-licht); }
 
   @media (max-width: 860px) {
     .hero { height: auto; min-height: 0; max-height: none; }
@@ -141,19 +186,40 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     .huizen { grid-template-columns: minmax(0, 1fr); margin: var(--space-md) calc(var(--gutter) * -1) 0; }
     .pand { min-height: 0; padding: 132px var(--gutter) var(--space-2xl); }
     .particulier { clip-path: polygon(0 100px, 83% 0, 100% 54px, 100% 100%, 0 100%); }
-    .notaris { margin-top: -1px; padding-top: 88px; padding-bottom: var(--space-lg); background: linear-gradient(var(--huys) 48px, var(--kalk) 0); clip-path: none; position: relative; isolation: isolate; }
-    .notaris::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--kalk); clip-path: polygon(0 48px, 25% 0, 50% 48px, 75% 0, 100% 48px, 100% 100%, 0 100%); }
-    .prijs { padding-block: var(--space-2xl) var(--space-3xl); }
-    .koptekst, .alain { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-    .koptekst { margin-bottom: var(--space-md); }
-    .alle { margin-left: 0; }
-    .portret { height: 88vw; order: 2; margin-inline: calc(var(--gutter) * -1); }
-    .verhaal { padding-bottom: 0; }
-    dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .werkwijze { padding-top: var(--space-2xl); }
+    .notaris { margin-top: -1px; padding-top: 88px; padding-bottom: var(--space-xl); background: linear-gradient(var(--mahonie) 48px, var(--huys-licht) 0); clip-path: none; position: relative; isolation: isolate; }
+    .notaris::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--huys-licht); clip-path: polygon(0 48px, 25% 0, 50% 48px, 75% 0, 100% 48px, 100% 100%, 0 100%); }
+    .prijs, .troeven, .werkwijze, .faq { padding-block: var(--space-3xl) 0; }
+    .prijs h2 { margin-bottom: var(--space-lg); }
+    .onder { margin-top: var(--space-lg); }
+    .onder .link { display: block; width: fit-content; margin-left: 0; }
+    .troeven, .alain .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    .gang { height: 64vw; }
+    .troeven .lead { margin-bottom: var(--space-xl); }
+    dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+    dt { margin-bottom: 4px; }
+    .alain { margin-top: var(--space-3xl); padding-top: var(--space-2xl); }
+    .portret { order: 2; height: 104vw; margin: 0 calc(var(--gutter) * -1); }
+    .portret::before { inset: 14vw 0 0; }
     .werkwijze ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); }
-    .werkwijze li, .werkwijze li:nth-child(n) { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 0; padding-top: 0; }
-    .werkwijze li::before { grid-row: span 2; font-size: 3.25rem; }
-    .faq { padding-block: var(--space-3xl); }
+    .werkwijze li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-lg); }
+    .werkwijze svg { grid-row: span 2; width: 96px; height: auto; padding: 0; align-self: start; }
+    .werkwijze path { stroke-width: 2.500px; }
+    .werkwijze h3 { margin: 0 0 4px; }
+    .werkwijze p { padding: 0; }
+    .faq { padding-bottom: var(--space-3xl); }
+    .slot { padding-top: var(--space-3xl); }
+    .slot form { margin-top: var(--space-xl); }
+    .regel { flex-direction: column; align-items: stretch; gap: var(--space-sm); padding: 0; border-radius: 0; background: none; }
+    .regel:focus-within { outline: 0; }
+    .regel input { flex: none; border-radius: 30px; background: var(--kalk); }
+    .regel input:focus { outline: 3px solid var(--zonlicht); outline-offset: 3px; }
+    .regel .knop::before { background: var(--kalk); }
+    .regel .knop:hover { color: var(--mahonie); }
   }
 </style>
+<script>
+  // Het adres gaat mee via de browser, niet via de URL.
+  document.getElementById('start').addEventListener('submit', () => {
+    try { sessionStorage.setItem('adres', document.getElementById('start-adres').value.trim()); } catch {}
+  });
+</script>

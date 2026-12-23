@@ -4,7 +4,7 @@ import { schattingen, euro, site } from '../data/site.js';
 <section id="aanvraag" class="aanvraag">
   <div class="container">
     <div class="intro">
-      <h2>Vraag uw schatting aan</h2>
+      <h1>Vraag uw schatting aan</h1>
       <p class="lead">Alain bekijkt uw aanvraag en bevestigt de prijs voor hij begint.</p>
       <p class="prijs" aria-live="polite"><span id="prijs-bedrag">{euro(schattingen[0].prijs)}</span><span id="prijs-uitleg">Richtprijs, incl. 21% btw</span></p>
       <p>Liever mailen? <a class="link" href={`mailto:${site.mail}`}>{site.mail}</a></p>
@@ -59,6 +59,7 @@ import { schattingen, euro, site } from '../data/site.js';
 <style>
   .aanvraag { background: var(--kalk-diep); padding-block: var(--space-4xl); }
   .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+  h1 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; }
   .intro { position: sticky; top: calc(var(--kop) + var(--space-xl)); display: grid; gap: var(--space-lg); }
   .prijs { display: flex; flex-direction: column; margin-block: var(--space-lg); }
   #prijs-bedrag { font: 300 clamp(3.5rem, 7vw, 6.5rem)/1 var(--font-titel); letter-spacing: -0.035em; }
@@ -79,7 +80,8 @@ import { schattingen, euro, site } from '../data/site.js';
   @media (max-width: 860px) {
     .aanvraag { padding-block: var(--space-3xl); }
     .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-    .intro { position: static; gap: var(--space-md); }
+    h1 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; }
+  .intro { position: static; gap: var(--space-md); }
     .prijs { margin-block: var(--space-sm); }
   }
   @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } .knop { width: 100%; } }
@@ -100,6 +102,7 @@ import { schattingen, euro, site } from '../data/site.js';
   const vraag = new URLSearchParams(location.search);
   if ([...soort.options].some((o) => o.value === vraag.get('soort'))) soort.value = vraag.get('soort');
   if (vraag.get('rol') === 'notaris') document.getElementById('rol').value = 'Notaris';
+  try { document.getElementById('adres').value = sessionStorage.getItem('adres') || ''; } catch {}
   toonPrijs();
   soort.addEventListener('change', toonPrijs);
 

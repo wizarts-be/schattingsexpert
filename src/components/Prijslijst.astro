@@ -13,7 +13,7 @@ const punten = (d) => [...daken[d], [150, 98], [2, 98]].map((p) => p.join(',')).
   <ul class="lijst">
     {items.map((s) => (
       <li data-groep={s.groep.join(' ')}>
-        <a href={`/?soort=${s.id}#aanvraag`} data-dak={s.dak} data-naam={s.naam} data-prijs={euro(s.prijs)}>
+        <a href={`/contact/?soort=${s.id}`} data-dak={s.dak} data-naam={s.naam} data-prijs={euro(s.prijs)}>
           <svg class="mini" viewBox="0 0 152 100" aria-hidden="true"><polygon points={punten(s.dak)} /></svg>
           <span class="naam">{s.naam}{metTekst && <span class="uitleg">{s.tekst}</span>}</span>
           <span class="prijs">{euro(s.prijs)}</span>
@@ -49,27 +49,12 @@ const punten = (d) => [...daken[d], [150, 98], [2, 98]].map((p) => p.join(',')).
   }
 </style>
 <script>
-  const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+  import { maakDak } from '../scripts/dak.js';
   document.querySelectorAll('.prijzen').forEach((el) => {
     const daken = JSON.parse(el.dataset.daken);
-    const vorm = el.querySelector('.huis polygon');
     const bedrag = el.querySelector('.bedrag');
     const wat = el.querySelector('.wat');
-    let nu = daken[el.querySelector('[data-dak]').dataset.dak];
-    let raf = 0;
-    const teken = (d) => vorm.setAttribute('points', [...d, [150, 98], [2, 98]].map((p) => p.join(',')).join(' '));
-    const naar = (doel) => {
-      cancelAnimationFrame(raf);
-      if (rustig.matches) { nu = doel; return teken(doel); }
-      const van = nu, start = performance.now();
-      const stap = (t) => {
-        const k = Math.min(Math.max((t - start) / 320, 0), 1), e = 1 - (1 - k) ** 4;
-        nu = van.map(([x, y], i) => [x + (doel[i][0] - x) * e, y + (doel[i][1] - y) * e]);
-        teken(nu);
-        if (k < 1) raf = requestAnimationFrame(stap);
-      };
-      raf = requestAnimationFrame(stap);
-    };
+    const naar = maakDak(el.querySelector('.huis polygon'), daken[el.querySelector('[data-dak]').dataset.dak]);
     const kies = (a) => {
       if (!a || wat.textContent === a.dataset.naam) return;
       bedrag.textContent = a.dataset.prijs;
