@@ -6,13 +6,12 @@ import { site } from '../data/site.js';
     <img class="merk" src="/schattingsexpert-logo-kalk.svg" alt="Schattingsexpert" width="420" height="142">
     <div class="kolom">
       <nav aria-label="Voettekst">
-        <a href="/schattingen/">Schattingen en prijzen</a><a href="/werkwijze/">Werkwijze</a><a href="/over-ons/">Over ons</a><a href="/vragen/">Vragen</a><a href="/aanvraag/">Schatting aanvragen</a>
+        <a href="/schattingen/">Schattingen en prijzen</a><a href="/werkwijze/">Werkwijze</a><a href="/over-ons/">Over ons</a><a href="/vragen/">Vragen</a>
       </nav>
       <a class="mail" href={`mailto:${site.mail}`}>{site.mail}</a>
-      <p>Schattingen in Gent en de gemeenten errond.</p>
+      <p class="bedrijf">Een activiteit van <a href={site.bedrijf.url}>{site.bedrijf.naam}</a><br>{site.bedrijf.adres}<br>Btw {site.btw}</p>
     </div>
     <div class="onder">
-      <p>Schattingsexpert is een activiteit van <a class="bedrijf" href={site.bedrijf.url}>{site.bedrijf.naam}</a>, {site.bedrijf.adres}, btw {site.btw}</p>
       <a href="/privacy/">Privacybeleid</a>
       <a href="/privacy/#cookies">Cookies</a>
       <a class="maker" href="https://wizarts.be">Website door Wizarts</a>
@@ -20,7 +19,7 @@ import { site } from '../data/site.js';
   </div>
 </footer>
 <style>
-  footer { background: var(--mahonie); color: var(--kalk); padding-block: var(--space-3xl) var(--space-xl); }
+  footer { background: var(--mahonie); color: var(--kalk); padding-block: var(--space-3xl) var(--space-md); }
   .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
   .merk { width: min(100%, 420px); height: auto; }
   nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-lg); }
@@ -28,10 +27,10 @@ import { site } from '../data/site.js';
   nav a, .mail { display: inline-flex; align-items: center; min-height: 44px; }
   .mail { font: 400 var(--text-title)/1.2 var(--font-titel); }
   a:hover { color: var(--zonlicht); }
-  .onder { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-xl); font-size: var(--text-sm); color: var(--huys-licht); }
+  .bedrijf { margin-top: var(--space-xs); color: var(--huys-licht); }
+  .bedrijf a { padding-block: 8px; }
+  .onder { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-xl); padding-top: var(--space-md); border-top: 1px solid rgb(from var(--huys-licht) r g b / 0.25); font-size: var(--text-sm); color: var(--huys-licht); }
   .onder a { display: inline-flex; align-items: center; min-height: 44px; }
-  .onder p { width: 100%; max-width: none; }
-  .onder .bedrijf { display: inline; padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
-  .maker { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 760px) { .container { grid-template-columns: minmax(0, 1fr); } .merk { max-width: 260px; } .maker { margin-left: 0; width: 100%; } }
+  .maker { margin-left: auto; }
+  @media (max-width: 760px) { .container { grid-template-columns: minmax(0, 1fr); } .merk { max-width: 260px; } .maker { margin-left: 0; } }
 </style>
