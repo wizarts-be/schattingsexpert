@@ -8,12 +8,17 @@ import verkoop from '../assets/foto/pand-verkoop.jpg';
 import appartement from '../assets/foto/pand-appartement.jpg';
 import bouwgrond from '../assets/foto/pand-bouwgrond.jpg';
 import handelspand from '../assets/foto/pand-handelspand.jpg';
+import industrieel from '../assets/foto/zaak-industrieel.jpg';
+import opbrengst from '../assets/foto/zaak-opbrengst.jpg';
+import vennootschap from '../assets/foto/zaak-vennootschap.jpg';
+import boekhouding from '../assets/foto/zaak-boekhouding.jpg';
+import portefeuille from '../assets/foto/zaak-portefeuille.jpg';
 import kamer from '../assets/foto/kamer.jpg';
 
 const groepen = [
   ['familie', 'Nalatenschap, scheiding of schenking', [nalatenschap, echtscheiding], [['nalatenschap', 0], ['echtscheiding', 1], ['verdeling', 1], ['schenking', 0]]],
   ['woning', 'Woning, appartement of grond', [verkoop, kamer, appartement, bouwgrond], [['marktwaarde', 0], ['uitgebreid', 1], ['aankoop-verkoop', 0], ['appartement', 2], ['huurwaarde', 2], ['bouwgrond', 3], ['renovatie', 1]]],
-  ['zaak', 'Handelspand of bedrijf', [handelspand], [['handelspand', 0], ['industrieel', 0], ['opbrengsteigendom', 0], ['vennootschap', 0], ['boekhouding', 0], ['portefeuille', 0]]],
+  ['zaak', 'Handelspand of bedrijf', [handelspand, industrieel, opbrengst, vennootschap, boekhouding, portefeuille], [['handelspand', 0], ['industrieel', 1], ['opbrengsteigendom', 2], ['vennootschap', 3], ['boekhouding', 4], ['portefeuille', 5]]],
 ].map(([id, titel, fotos, rijen]) => ({ id, titel, fotos, rijen: rijen.map(([id, foto]) => ({ ...schattingen.find((s) => s.id === id), foto })) }));
 ---
 <div class="groepen" data-daken={JSON.stringify(daken)}>
@@ -23,7 +28,7 @@ const groepen = [
         <div class="links">
           <h2 data-in>{g.titel}</h2>
           <div class="kader dakkader" data-in><div class="huis logodak glijdt">
-            {g.fotos.map((f, i) => <div class:list={['foto', { aan: i === 0 }]}><Picture src={f} formats={['avif', 'webp']} widths={[500, 900, 1400]} sizes="(max-width: 1000px) 100vw, 560px" alt="" loading="eager" fetchpriority="low" quality={70} /></div>)}
+            {g.fotos.map((f, i) => <div class:list={['foto', { aan: i === 0 }]}><Picture src={f} formats={['avif', 'webp']} widths={[500, 900, 1400]} sizes="(max-width: 1000px) 100vw, 560px" alt="" loading={i ? 'lazy' : 'eager'} fetchpriority="low" quality={70} /></div>)}
           </div></div>
         </div>
         <ul>
@@ -50,6 +55,8 @@ const groepen = [
   .huis { position: relative; height: clamp(300px, 29vw, 420px); margin-top: var(--space-lg); overflow: clip; }
   .foto { position: absolute; inset: 0; opacity: 0; transition: opacity 380ms var(--ease-out); }
   .foto.aan { opacity: 1; }
+  /* Zonder hover zijn de andere foto's nooit te zien: dan ook niet laden. */
+  @media (hover: none) { .foto:not(.aan) { display: none; } }
 
   li { border-bottom: 1px solid var(--huys-licht); }
   li:first-child { border-top: 3px solid var(--mahonie); }
