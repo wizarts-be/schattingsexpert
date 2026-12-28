@@ -7,9 +7,9 @@ export const site = {
 };
 
 // Dakvormen uit de logo-animatie. Elke vorm heeft 6 dakpunten, zodat ze in elkaar kunnen overgaan.
-// Coördinaten binnen 152 x 100.
+// Coördinaten binnen 152 x 100, hoogte in verhouding tot de breedte. `woning` is exact het dak uit het logo.
 export const daken = {
-  woning: [[2, 44], [43.33, 30], [84.67, 16], [126, 2], [138, 23], [150, 44]],
+  woning: [[2, 32.6], [43.1, 22.4], [84.2, 12.2], [125.25, 2], [137.6, 17.3], [150, 32.6]],
   duo: [[2, 40], [38, 6], [76, 38], [76, 38], [114, 6], [150, 40]],
   blok: [[2, 30], [28, 4], [60, 4], [92, 4], [124, 4], [150, 30]],
   kantoor: [[2, 38], [68, 38], [68, 6], [96, 6], [122, 6], [150, 6]],

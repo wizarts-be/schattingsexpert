@@ -1,15 +1,15 @@
 ---
 // Tekening van wat u krijgt: het verslag. Bewust zonder cijfers of namen.
 ---
-<div class="verslag" data-in role="img" aria-label="Tekening van een schattingsverslag met een schets van het pand, vergelijkingspunten, een motivering en de geschatte waarde">
-  <div class="vlak"></div>
+<div class="verslag dakkader" data-in role="img" aria-label="Tekening van een schattingsverslag met een schets van het pand, vergelijkingspunten, een motivering en de geschatte waarde">
+  <div class="vlak logodak"></div>
   <div class="blad achter"></div>
   <svg class="blad" viewBox="0 0 400 540" aria-hidden="true">
     <text class="titel" x="36" y="62">Schattingsverslag</text>
-    <path class="lijn" pathLength="1" d="M70 212V136L276 82l54 46v84M36 212h328" />
+    <path class="lijn" pathLength="1" d="M70 212V135.8L286.5 82 330 135.8V212M36 212h328" />
     <text x="36" y="258">Vergelijkingspunten</text>
     <g class="punten">
-      <path d="M36 316v-24l38-12 12 12v24z" /><path d="M150 316v-24l19-12 19 12v24z" /><path d="M264 316v-34h28v10h24v24z" />
+      <path d="M36 316v-20l41.6-10.3 8.4 10.300v20z" /><path d="M150 316v-28l31.6-7.9 6.4 7.900v28z" /><path d="M264 316v-16l43.3-10.8 8.7 10.800v16z" />
     </g>
     <text x="36" y="362">Motivering</text>
     <path class="tekst" d="M36 382h328M36 400h306M36 418h190" />
@@ -20,7 +20,7 @@
 </div>
 <style>
   .verslag { position: relative; height: 640px; overflow: clip; }
-  .vlak { position: absolute; inset: 0; background: var(--huys-licht); clip-path: polygon(0 22%, 83% 0, 100% 14%, 100% 100%, 0 100%); }
+  .vlak { position: absolute; inset: 0; background: var(--huys-licht); }
   .blad { position: absolute; left: 50%; bottom: 44px; width: min(66%, 370px); aspect-ratio: 400 / 540; background: var(--kalk); transform: translateX(-50%) rotate(-2deg); }
   .achter { background: var(--kalk-diep); transform: translateX(-46%) rotate(4deg); }
   text { fill: var(--mahonie); font: 500 15px var(--font-tekst); }

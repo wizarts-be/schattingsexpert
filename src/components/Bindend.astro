@@ -1,26 +1,45 @@
 ---
-// De drie voorwaarden als een huis: vloer, muren en dak. Ontbreekt er één, dan staat het huis er niet.
+// De drie voorwaarden als aftekenlijst, met wie ervoor zorgt. De gele regel is het gevolg als ze alle drie kloppen.
 const delen = [
-  ['dak', 'U voegt het verslag bij de aangifte', 'Op het moment dat u ze indient. Later kan niet. Dit doet u of uw notaris.'],
-  ['muren', 'Het verslag is goed gemotiveerd', 'En het volgt de wettelijke vormvereisten. Dit doet Alain.'],
-  ['vloer', 'De schatter is erkend', 'Door de Vlaamse Belastingdienst. Alain is dat.'],
+  ['De schatter is erkend', 'Door de Vlaamse Belastingdienst.', 'Alain is erkend'],
+  ['Het verslag is goed gemotiveerd', 'En het volgt de wettelijke vormvereisten.', 'Dit doet Alain'],
+  ['Het verslag zit bij de aangifte', 'Op het moment dat u ze indient. Later kan niet.', 'Dit doet u of uw notaris'],
 ];
 ---
-<ul data-in>
-  {delen.map(([deel, titel, tekst]) => <li class={deel}><div><h3>{titel}</h3><p>{tekst}</p></div></li>)}
-</ul>
+<div class="lijst" data-in>
+  <ol>
+    {delen.map(([titel, tekst, wie]) => (
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 17l8 8L28 7" /></svg>
+        <div><h3>{titel}</h3><p>{tekst}</p></div>
+        <p class="wie">{wie}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="gevolg">Dan volgt de Vlaamse Belastingdienst de waarde.</p>
+</div>
 <style>
-  ul { display: grid; }
-  li { display: flex; align-items: flex-end; padding: var(--space-lg) var(--space-xl); }
-  h3 { margin-bottom: 4px; }
-  .dak { min-height: 330px; background: var(--mahonie); color: var(--kalk); clip-path: polygon(0 58%, 83% 0, 100% 34%, 100% 100%, 0 100%); }
-  .muren { min-height: 150px; background: var(--huys-midden); }
-  .vloer { background: var(--huys-licht); }
-  /* Eerst de vloer, dan de muren, het dak valt er als laatste op. */
-  :global(.beweegt) li { opacity: 0; transition: transform 700ms var(--ease-out), opacity 200ms linear; }
-  :global(.beweegt) .vloer { transform: translateX(-12%); }
-  :global(.beweegt) .muren { transform: translateX(12%); transition-delay: 260ms; }
-  :global(.beweegt) .dak { transform: translateY(-90px); transition-delay: 560ms; }
-  :global(.beweegt) .in li { opacity: 1; transform: none; }
-  @media (max-width: 860px) { li { padding: var(--space-lg) var(--gutter); } .dak { min-height: 330px; } .muren { min-height: 0; } }
+  ol { border-top: 3px solid var(--mahonie); }
+  li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: var(--space-lg); padding: 28px var(--space-md); border-bottom: 1px solid var(--huys-licht); }
+  li:last-child { border-bottom: 0; }
+  svg { width: 32px; height: 32px; }
+  path { fill: none; stroke: var(--mahonie); stroke-width: 3; }
+  h3 { margin-bottom: 6px; line-height: 1.3; }
+  li p { color: var(--gedempt); }
+  li .wie { color: var(--mahonie); font-weight: 500; line-height: 2; }
+  .gevolg { max-width: none; padding: var(--space-lg) var(--space-md) var(--space-lg) calc(var(--space-md) + 32px + var(--space-lg)); background: var(--zonlicht); font: 400 var(--text-title)/1.3 var(--font-titel); letter-spacing: -0.01em; text-wrap: balance; }
+  /* De vinkjes worden één voor één gezet, daarna schuift het gevolg open. */
+  li:nth-child(1) { --na: 200ms; }
+  li:nth-child(2) { --na: 550ms; }
+  li:nth-child(3) { --na: 900ms; }
+  :global(.beweegt) path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 450ms var(--ease-out) var(--na), opacity 1ms linear var(--na); }
+  :global(.beweegt) .in path { stroke-dashoffset: 0; opacity: 1; }
+  :global(.beweegt) .gevolg { clip-path: inset(0 100% 0 0); transition: clip-path 700ms var(--ease-out) 1300ms; }
+  :global(.beweegt) .in .gevolg { clip-path: inset(0); }
+  @media (max-width: 860px) {
+    li { grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--space-md); padding: 20px 0; }
+    svg { width: 28px; height: 28px; }
+    .wie { grid-column: 2; margin-top: 4px; }
+    .gevolg { padding: 20px var(--space-md) 20px calc(28px + var(--space-md)); }
+  }
 </style>

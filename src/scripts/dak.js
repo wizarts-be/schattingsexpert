@@ -1,3 +1,6 @@
+// Dakpunten als clip-path. De hoogte hangt af van de breedte (cqw), zodat de hoek overal dezelfde blijft.
+export const dakpad = (d) => `polygon(${d.map(([x, y]) => `${((x - 2) / 1.48).toFixed(2)}% min(100%, ${Math.max(0, (y - 2) / 1.48).toFixed(2)}cqw)`).join(',')},100% 100%,0 100%)`;
+
 // Laat een daklijn overgaan in een andere dakvorm. `vorm` is een polygoon of een functie die de punten tekent.
 const rustig = matchMedia('(prefers-reduced-motion: reduce)');
 export function maakDak(vorm, start) {

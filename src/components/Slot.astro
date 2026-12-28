@@ -1,22 +1,24 @@
 <section class="slot" data-in>
-  <div class="container">
-    <h2>Welk pand mag Alain schatten?</h2>
-    <div class="tekst">
-      <p class="lead">U vult één formulier in. Alain bevestigt de prijs voor hij begint.</p>
-      <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
+  <div class="container dakkader">
+    <div class="huis logodak">
+      <h2>Welk pand mag Alain schatten?</h2>
+      <div class="tekst">
+        <p class="lead">U vult één formulier in. Alain bevestigt de prijs voor hij begint.</p>
+        <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
+      </div>
     </div>
   </div>
 </section>
 <style>
-  .slot { --dak: clamp(56px, 11vw, 160px); background: var(--huys-licht); padding-block: calc(var(--dak) + var(--space-2xl)) var(--space-3xl); clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
-  .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+  /* Het huis uit het logo, even breed als in de hero. Het staat op de footer. */
+  .huis { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; padding: calc(var(--dakhoogte) + var(--space-lg)) var(--space-2xl) var(--space-2xl); background: var(--huys-licht); }
   h2 { font-size: var(--text-display); line-height: 1.02; max-width: 13ch; }
   .lead { margin-bottom: var(--space-lg); }
-  :global(.beweegt) .slot { clip-path: polygon(0 var(--dak), 83% var(--dak), 100% var(--dak), 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
-  :global(.beweegt) .slot.in { clip-path: polygon(0 var(--dak), 83% 0, 100% calc(var(--dak) * 0.6), 100% 100%, 0 100%); }
+  :global(.beweegt) .huis { clip-path: polygon(0 100%, 83.28% 100%, 100% 100%, 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
+  :global(.beweegt) .in .huis { clip-path: var(--open); }
   /* Het dak gaat open, daarna volgen titel en knop. */
   :global(.beweegt) :is(h2, .tekst) { opacity: 0; transform: translateY(40px); transition: opacity 600ms var(--ease-out) 250ms, transform 800ms var(--ease-out) 250ms; }
   :global(.beweegt) .tekst { transition-delay: 380ms; }
   :global(.beweegt) .in :is(h2, .tekst) { opacity: 1; transform: none; }
-  @media (max-width: 860px) { .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .slot { padding-bottom: var(--space-2xl); } }
+  @media (max-width: 860px) { .huis { --b: 100vw; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); } }
 </style>

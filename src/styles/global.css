@@ -64,6 +64,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sla-over:focus { top: var(--space-md); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* Het dak uit het logo: nok op 83,28%, beide dakranden even hoog, dakhoogte 20,685% van de breedte. De ouder is de container.
+   --b is de breedte van het huis: enkel aanpassen als het niet even breed is als die container. */
+.dakkader { container-type: inline-size; }
+.logodak, .logodak-voor::before { --b: 100cqw; --dakhoogte: calc(var(--b) * 0.20685); --open: polygon(0 var(--dakhoogte), 83.28% 0, 100% var(--dakhoogte), 100% 100%, 0 100%); clip-path: var(--open); }
+
 /* Primaire knop: bij hover schuift het dak van het huisje omhoog en vult de knop. */
 .knop { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--zonlicht); color: var(--mahonie); font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer; transition: color 180ms var(--ease-out), transform 120ms var(--ease-out); }
 .knop::before { content: ''; position: absolute; z-index: -1; inset: -34px 0 0; background: var(--mahonie); clip-path: polygon(0 34px, 83% 0, 100% 34px, 100% 100%, 0 100%); transform: translateY(102%); transition: transform 380ms var(--ease-out); }

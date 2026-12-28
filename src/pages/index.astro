@@ -12,13 +12,13 @@ import gent from '../assets/foto/gent-reep.jpg';
 
 ---
 <Basis titel="Vastgoedschatting in Gent | Schattingsexpert" omschrijving="Laat uw woning, appartement of grond in Gent schatten door een beëdigd schatter-expert. Voor nalatenschap, verdeling of verkoop, met de prijs vooraf." schema={schema}>
-  <section class="hero container">
+  <section class="hero container dakkader">
     <div class="tekst">
       <h1>Vastgoedschatting<br>in Gent</h1>
       <p class="lead">Een onderbouwde waarde voor uw nalatenschap, verdeling of verkoop.</p>
       <a class="knop" href="/aanvraag/">Schatting aanvragen</a>
     </div>
-    <div class="huis glijdt">
+    <div class="huis logodak glijdt">
       <Picture src={gent} formats={['avif', 'webp']} widths={[640, 1000, 1400, 2000, 2800]} sizes="(max-width: 1440px) 92vw, 1312px" alt="Rij herenhuizen langs het water in Gent" loading="eager" fetchpriority="high" quality={70} />
     </div>
   </section>
@@ -26,13 +26,13 @@ import gent from '../assets/foto/gent-reep.jpg';
   <section class="straat">
     <div class="container">
       <h2 data-in>Voor wie is de schatting?</h2>
-      <div class="huizen" data-in>
-        <article class="pand particulier donker">
+      <div class="huizen dakkader" data-in>
+        <article class="pand particulier logodak donker">
           <h3>U hebt een woning geërfd</h3>
           <p>De waarde moet in de aangifte van nalatenschap, binnen vier maanden na het overlijden. Alain schat ze volgens de regels van de Vlaamse Belastingdienst.</p>
           <a class="knop" href="/aanvraag/?soort=nalatenschap">Nalatenschap laten schatten</a>
         </article>
-        <article class="pand notaris">
+        <article class="pand notaris logodak">
           <h3>U bent notaris</h3>
           <p>U geeft het dossier door, Alain regelt het plaatsbezoek en bezorgt een gemotiveerd verslag.</p>
           <a class="link" href="/aanvraag/?rol=notaris">Dossier doorgeven</a>
@@ -61,7 +61,7 @@ import gent from '../assets/foto/gent-reep.jpg';
   <section class="alain" id="alain">
     <div class="container">
       {/* Stockfoto als plaatshouder: vervangen door Alain voor livegang. */}
-      <div class="portret" data-in><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" loading="eager" fetchpriority="low" quality={75} /></div>
+      <div class="portret dakkader logodak-voor" data-in><Picture src={portret} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 860px) 70vw, 460px" alt="" loading="eager" fetchpriority="low" quality={75} /></div>
       <div class="verhaal">
         <h2 data-in>Alain Vandewalle</h2>
         <p class="lead" data-in="op">Beëdigd schatter-expert VLABEL. Hij bezoekt uw pand, zoekt vergelijkingspunten en legt in zijn verslag uit hoe hij tot de waarde komt.</p>
@@ -78,27 +78,28 @@ import gent from '../assets/foto/gent-reep.jpg';
   <section class="faq container" id="vragen">
     <div class="links">
       <h2 data-in>Vragen over schattingen</h2>
-      <div class="fotokader" data-in><div class="foto glijdt"><Picture src={kamer} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Zonlicht op de houten vloer van een lege kamer" loading="eager" fetchpriority="low" quality={70} /></div></div>
+      <div class="fotokader dakkader" data-in><div class="foto logodak glijdt"><Picture src={kamer} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 500px" alt="Lichte leefruimte met hoge ramen en een schuin houten plafond" loading="eager" fetchpriority="low" quality={70} /></div></div>
     </div>
     <Vragen vragen={vragen} />
   </section>
 </Basis>
 <style>
-  .hero { position: relative; height: calc(100svh - var(--kop)); min-height: 600px; max-height: 860px; }
-  .hero .tekst { position: relative; z-index: 1; padding-top: clamp(8px, 2.5svh, 28px); }
+  .hero { display: flex; flex-direction: column; height: calc(100svh - var(--kop)); min-height: 600px; max-height: 860px; }
+  .hero .tekst { position: relative; z-index: 1; align-self: flex-start; padding-top: clamp(8px, 2.5svh, 28px); }
   .hero .lead { max-width: 21em; margin-block: var(--space-lg); }
-  .hero .huis { position: absolute; inset: var(--space-md) var(--gutter) 0; clip-path: polygon(0 74%, 83% 0, 100% 34%, 100% 100%, 0 100%); }
+  /* De daklijn loopt vlak onder de knop door, de nok komt naast de titel. */
+  .hero .huis { position: relative; flex: 1; margin-top: calc(96px - var(--dakhoogte)); }
   .hero .huis :global(img) { position: absolute; inset: 0; object-position: 50% 100%; }
 
   .straat { background: var(--kalk-diep); padding-top: var(--space-3xl); }
   .straat h2 { max-width: 12ch; }
-  .huizen { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; margin-top: calc(var(--space-lg) * -1); }
+  .huizen { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; margin-top: var(--space-md); }
   .pand { display: grid; align-content: end; justify-items: start; gap: var(--space-md); padding: 0 var(--space-2xl) var(--space-2xl); }
   .pand h3 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; }
   .pand p { max-width: 44ch; }
-  .particulier { background: var(--mahonie); color: var(--kalk); min-height: 560px; clip-path: polygon(0 210px, 83% 0, 100% 110px, 100% 100%, 0 100%); }
+  .particulier { background: var(--mahonie); color: var(--kalk); min-height: 520px; --b: calc(100cqw * 7 / 12); }
   .particulier .knop { margin-top: var(--space-xs); }
-  .notaris { background: var(--huys-licht); min-height: 440px; padding-inline: var(--space-xl); clip-path: polygon(0 70px, 25% 0, 50% 70px, 75% 0, 100% 70px, 100% 100%, 0 100%); }
+  .notaris { background: var(--huys-licht); min-height: 440px; padding-inline: var(--space-xl); --b: calc(100cqw * 5 / 12); }
 
   .prijs { padding-block: var(--space-4xl); }
 
@@ -111,7 +112,7 @@ import gent from '../assets/foto/gent-reep.jpg';
   .alain { background: var(--kalk-diep); }
   .alain .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
   .portret { order: 2; overflow: clip; position: relative; height: 720px; margin-top: var(--space-2xl); }
-  .portret::before { content: ''; position: absolute; inset: 80px 0 0; background: var(--huys); clip-path: polygon(0 38%, 83% 0, 100% 24%, 100% 100%, 0 100%); }
+  .portret::before { content: ''; position: absolute; inset: 80px 0 0; background: var(--huys); }
   .portret :global(img) { position: absolute; left: 50%; bottom: 0; width: auto; height: 100%; max-width: none; transform: translateX(-42%); object-fit: contain; object-position: bottom; }
   .verhaal .lead { margin-block: var(--space-lg); }
 
@@ -119,12 +120,12 @@ import gent from '../assets/foto/gent-reep.jpg';
 
   .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; padding-block: var(--space-4xl); }
   .links { position: sticky; top: calc(var(--kop) + var(--space-xl)); }
-  .faq .foto { height: 400px; margin-top: var(--space-lg); clip-path: polygon(0 25%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
+  .faq .foto { height: 400px; margin-top: var(--space-lg); }
 
 
   /* Beweging: elk blok op zijn eigen manier, één keer. */
   :global(.beweegt) .hero .huis { animation: dak-op 1100ms var(--ease-out) both; }
-  @keyframes dak-op { from { clip-path: polygon(0 100%, 83% 88%, 100% 94%, 100% 100%, 0 100%); } }
+  @keyframes dak-op { from { clip-path: polygon(0 100%, 83.28% 100%, 100% 100%, 100% 100%, 0 100%); } }
   :global(.beweegt) .huizen { overflow: clip; }
   :global(.beweegt) .pand { transform: translateY(100%); transition: transform 1000ms var(--ease-out); }
   :global(.beweegt) .notaris { transition-delay: 180ms; }
@@ -137,18 +138,17 @@ import gent from '../assets/foto/gent-reep.jpg';
   :global(.beweegt) .portret :global(img) { transform: translate(-42%, 100%); transition: transform 1000ms var(--ease-out) 250ms; }
   :global(.beweegt) .portret.in::before { transform: none; }
   :global(.beweegt) .portret.in :global(img) { transform: translate(-42%, 0); }
-  :global(.beweegt) .faq .foto { clip-path: polygon(0 100%, 83% 92%, 100% 96%, 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
-  :global(.beweegt) .faq .in .foto { clip-path: polygon(0 25%, 83% 0, 100% 16%, 100% 100%, 0 100%); }
+  :global(.beweegt) .faq .foto { clip-path: polygon(0 100%, 83.28% 100%, 100% 100%, 100% 100%, 0 100%); transition: clip-path 1000ms var(--ease-out); }
+  :global(.beweegt) .faq .in .foto { clip-path: var(--open); }
 
   @media (max-width: 860px) {
     .hero { height: auto; min-height: 0; max-height: none; }
-    .hero .huis { position: relative; inset: auto; height: 78vw; margin: calc(var(--space-xs) * -1) calc(var(--gutter) * -1) 0; clip-path: polygon(0 34%, 83% 0, 100% 18%, 100% 100%, 0 100%); }
+    .hero .huis { --b: 100vw; flex: none; height: 78vw; margin: var(--space-xs) calc(var(--gutter) * -1) 0; }
     .straat { padding-top: var(--space-2xl); }
     .huizen { grid-template-columns: minmax(0, 1fr); margin: var(--space-md) calc(var(--gutter) * -1) 0; }
-    .pand { min-height: 0; padding: 132px var(--gutter) var(--space-2xl); }
-    .particulier { clip-path: polygon(0 100px, 83% 0, 100% 54px, 100% 100%, 0 100%); }
-    .notaris { margin-top: -1px; padding-top: 88px; padding-bottom: var(--space-xl); background: linear-gradient(var(--mahonie) 48px, var(--huys-licht) 0); clip-path: none; position: relative; isolation: isolate; }
-    .notaris::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--huys-licht); clip-path: polygon(0 48px, 25% 0, 50% 48px, 75% 0, 100% 48px, 100% 100%, 0 100%); }
+    .pand { --b: 100cqw; min-height: 0; padding: calc(var(--dakhoogte) + var(--space-xl)) var(--gutter) var(--space-2xl); }
+    .notaris { margin-top: -1px; padding-bottom: var(--space-xl); background: linear-gradient(var(--mahonie) calc(var(--dakhoogte) + 1px), var(--huys-licht) 0); clip-path: none; position: relative; isolation: isolate; }
+    .notaris::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--huys-licht); clip-path: var(--open); }
     .prijs, .troeven, .werkwijze, .faq { padding-block: var(--space-3xl) 0; }
     .troeven, .alain .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
     .alain { margin-top: var(--space-3xl); padding-top: var(--space-2xl); }
